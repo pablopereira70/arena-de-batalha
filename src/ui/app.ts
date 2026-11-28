@@ -1,0 +1,1 @@
+export function iniciarApp(raiz: HTMLElement) { raiz.innerHTML = '<h1>Arena de Batalha</h1>' }
