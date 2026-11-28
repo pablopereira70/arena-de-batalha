@@ -15,6 +15,7 @@ Jogo de batalha com interface web em TypeScript + HTML + CSS. Desenvolvido com V
 
 - [`docs/checklist.md`](docs/checklist.md) — backlog incremental com tags, critérios de aceite e status
 - [`docs/COMMIT_CONVENTION.md`](docs/COMMIT_CONVENTION.md) — padrão de mensagens de commit
+- [`docs/BRANCH_CONVENTION.md`](docs/BRANCH_CONVENTION.md) — padrão de branches e fluxo de trabalho
 - [`docs/diagrama-de-classes.md`](docs/diagrama-de-classes.md) — diagrama de classes do domínio
 
 ## Funcionalidades
