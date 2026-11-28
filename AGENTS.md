@@ -9,11 +9,11 @@ Projeto de POO (IFPI, ADS) - jogo de batalha web em TypeScript. Equipe de 3-4 pe
 - npm run build - tsc && vite build
 
 ## Estrutura
-- src/dominio/ - regras de negocioPURAS
-- src/ui/ - unico lugar que manipula o DOM
+- src/dominio/ - regras de negócio PURAS
+- src/ui/ -único lugar que manipula o DOM
 - tests/ - testes do dominio
 
-## Restricoes TypeScript
+## Restricões TypeScript
 - tsconfig.json: erasableSyntaxOnly, verbatimModuleSyntax, noUnusedLocals, noUnusedParameters
 - Imports relativos com extensao .ts
 - Nao usar enum, namespace, parameter properties
@@ -35,7 +35,7 @@ Projeto de POO (IFPI, ADS) - jogo de batalha web em TypeScript. Equipe de 3-4 pe
 - public/icons.svg removido
 
 ## Estrutura de Arquivos Criada
-\\nsrc/main.ts - Bootstrap (valida #app, chama UI)
+src/main.ts - Bootstrap (valida #app, chama UI)
 src/style.css - Placeholder
 
 ## Testes
@@ -46,7 +46,7 @@ src/style.css - Placeholder
 - NUNCA git commit, push, tag, reset, rebase, amend
 - Tags baseline e v1.0.0 sao criadas manualmente pela equipe
 
-## Como a IO deve trabalhar
+## Como a IA deve trabalhar
 - Mudancas pequenas e incrementais
 - Explicar decisões de design para defesa na apresentação
 - Perguntar em vez de inventar regras do jogo
