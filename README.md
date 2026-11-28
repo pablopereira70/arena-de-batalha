@@ -11,13 +11,26 @@
 
 Jogo de batalha com interface web em TypeScript + HTML + CSS. Desenvolvido com Vite como bundler e sem frameworks de UI.
 
+## Documentação
+
+- [`docs/checklist.md`](docs/checklist.md) — backlog incremental com tags, critérios de aceite e status
+- [`docs/COMMIT_CONVENTION.md`](docs/COMMIT_CONVENTION.md) — padrão de mensagens de commit
+- [`docs/diagrama-de-classes.md`](docs/diagrama-de-classes.md) — diagrama de classes do domínio
+
 ## Funcionalidades
 
-A preencher.
+Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/checklist.md`](docs/checklist.md)):
+
+- Criação de personagens com validação de nome e atributos
+- `Personagem` como classe abstrata, com as subclasses `Guerreiro` e `Mago`
+- Batalha 1x1 com turnos alternados e detecção de vencedor
+- Polimorfismo no cálculo de dano: ataque físico do Guerreiro e magia do Mago com custo de mana
+- Exceções de domínio exibidas na interface, sem quebrar a tela
+- Testes automatizados com aleatoriedade injetada
 
 ## Diferenciais Criativos
 
-A preencher.
+A preencher pela equipe (decisão coletiva).
 
 ## Contribuições
 
