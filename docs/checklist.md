@@ -106,12 +106,12 @@ Backlog incremental do projeto. Cada linha é uma funcionalidade verificável, c
 
 | Tag | Itens | Pessoa sugerida |
 | --- | --- | --- |
-| `ARQ` | 6 | Pessoa A — domínio estrutural |
-| `MEC` | 5 | Pessoa B — regras e combate |
-| `UI` | 6 | Pessoa C — telas e visual |
-| `QUAL` | 9 | Pessoa D — testes, exceções e integração |
+| `ARQ` | 6 | Pedro — domínio estrutural |
+| `MEC` | 5 | Bruno — regras e combate |
+| `UI` | 6 | Pablo — telas e visual |
+| `QUAL` | 9 | Todos os integrantes — testes, exceções e integração |
 
-`QUAL` concentra mais itens porque exceções e testes aparecem em todo incremento, mas são tarefas curtas. Com 3 pessoas: D assume `QUAL` + `ARQ`, e A/B dividem `MEC`.
+`QUAL` concentra mais itens porque exceções e testes aparecem em todo incremento.Com 3 pessoas: A, B e D  assumem `QUAL`.
 
 ## Ordem de execução
 
