@@ -1,6 +1,6 @@
 # Diagrama de Classes — Arena de Batalha
 
-A preencher conforme o domínio evoluir. Itens do checklist que alteram este documento:
+A preencher conforme o domínio evoluir. Itens do backlog que alteram este documento:
 
 - `I1.1` — `Personagem` (classe abstrata)
 - `I1.4` — `Guerreiro`
