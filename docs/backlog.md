@@ -1,4 +1,4 @@
-# Checklist — Arena de Batalha 2.0
+# Backlog — Arena de Batalha 2.0
 
 Backlog incremental do projeto. Cada linha é uma funcionalidade verificável, com **uma única tag** entre os quatro temas exigidos no trabalho.
 
@@ -12,7 +12,7 @@ Backlog incremental do projeto. Cada linha é uma funcionalidade verificável, c
 | `Critério de aceite` | O que precisa ser verdade; deve virar um `assert` em `tests/` |
 | `Status` | `[ ]` a fazer · `[~]` em andamento · `[x]` pronto · `[-]` cortado |
 
-### Regras do checklist
+### Regras do backlog
 
 1. Item só vira `[x]` quando **domínio + teste + UI** estão prontos (fatia vertical).
 2. Todo item declara pelo menos um **caminho de erro**, que a UI deve exibir.
@@ -44,8 +44,8 @@ Backlog incremental do projeto. Cada linha é uma funcionalidade verificável, c
 | ID | Tarefa | Tag | Critério de aceite | Status |
 | --- | --- | --- | --- | --- |
 | I0.1 | Normalizar fontes para UTF-8 | `QUAL` | Arquivos sem BOM UTF-16; `git diff` legível; build sem erro | `[x]` |
-| I0.2 | Criar `docs/checklist.md` com este modelo e status | `QUAL` | Documento versionado, com tags e critérios | `[x]` |
-| I0.3 | Preencher README (funcionalidades, execução, publicação) | `QUAL` | Seções do enunciado preenchidas a partir do checklist | `[~]` |
+| I0.2 | Criar `docs/backlog.md` com este modelo e status | `QUAL` | Documento versionado, com tags e critérios | `[x]` |
+| I0.3 | Preencher README (funcionalidades, execução, publicação) | `QUAL` | Seções do enunciado preenchidas a partir do backlog | `[~]` |
 | I0.4 | Consolidar estrutura de pastas do domínio | `ARQ` | `personagens/`, `batalhas/` e `excecoes.ts` organizados | `[x]` |
 
 > `I0.3`: funcionalidades e links preenchidos. Diferenciais, Contribuições, Utilização de IA e Publicação dependem de cada integrante.

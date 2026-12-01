@@ -27,7 +27,7 @@ Regras:
 - **sem acento** (o nome vira ref do Git e URL do PR);
 - palavras separadas por **hífen**, nunca `_` ou espaço;
 - até **50 caracteres**;
-- sem tag de tema e sem ID do checklist no nome — o ID vai no PR;
+- sem tag de tema e sem ID do backlog no nome — o ID vai no PR;
 - descrição em substantivo (o que a branch entrega), não em verbo.
 
 ## 4. Prefixos utilizados
@@ -62,7 +62,7 @@ git push -u origin feature/batalha-turnos
 
 **4. Abrir o PR com destino à `develop`**
 
-Base do PR: `develop` (nunca `main`). Título no padrão de commit, corpo com o item do checklist e como testar.
+Base do PR: `develop` (nunca `main`). Título no padrão de commit, corpo com o item do backlog e como testar.
 
 **5. Atualizar a main local**
 
@@ -116,7 +116,7 @@ git push origin --delete feature/batalha-turnos
 
 - `main` e `develop` são protegidas: sem commit direto.
 - PR sempre contra a `develop`; a `main` só recebe `release/`.
-- Uma branch por item do checklist, com vida curta (1 a 2 dias).
+- Uma branch por item do backlog, com vida curta (1 a 2 dias).
 - Sincronizar com a `develop` via **merge**, nunca rebase.
 - PR precisa de pelo menos 1 aprovação da equipe.
 

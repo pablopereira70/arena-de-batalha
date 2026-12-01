@@ -13,14 +13,14 @@ Jogo de batalha com interface web em TypeScript + HTML + CSS. Desenvolvido com V
 
 ## Documentação
 
-- [`docs/checklist.md`](docs/checklist.md) — backlog incremental com tags, critérios de aceite e status
+- [`docs/backlog.md`](docs/backlog.md) — backlog incremental com tags, critérios de aceite e status
 - [`docs/COMMIT_CONVENTION.md`](docs/COMMIT_CONVENTION.md) — padrão de mensagens de commit
 - [`docs/BRANCH_CONVENTION.md`](docs/BRANCH_CONVENTION.md) — padrão de branches e fluxo de trabalho
 - [`docs/diagrama-de-classes.md`](docs/diagrama-de-classes.md) — diagrama de classes do domínio
 
 ## Funcionalidades
 
-Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/checklist.md`](docs/checklist.md)):
+Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/backlog.md`](docs/backlog.md)):
 
 - Criação de personagens com validação de nome e atributos
 - `Personagem` como classe abstrata, com as subclasses `Guerreiro` e `Mago`
