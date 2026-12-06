@@ -1,3 +1,6 @@
+import { AtributoInvalidoError, NomeInvalidoError } from "../excecoes.ts"
+
+
 export abstract class Personagem{
     private _nome:string
     private _vidaMaxima:number
@@ -7,6 +10,16 @@ export abstract class Personagem{
 
 
     constructor(nome:string, vidaMaxima:number, ataque:number, defesa:number ){
+        if(nome.trim() === ""){
+            throw new NomeInvalidoError();
+        }
+
+        
+        if(vidaMaxima <= 0 || ataque < 0 || defesa < 0){
+            throw new AtributoInvalidoError();
+        }
+
+
         this._ataque = ataque
         this._defesa = defesa
         this._nome = nome
