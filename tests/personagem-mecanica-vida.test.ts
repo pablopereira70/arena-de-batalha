@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { Personagem } from '../src/dominio/personagens/personagem.ts'
 
 class PersonagemTeste extends Personagem {
-    calcularDano(alvo: Personagem): number {
+    calcularDano(_alvo: Personagem): number {
         return 10
     }
 }
