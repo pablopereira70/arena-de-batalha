@@ -1,5 +1,3 @@
-// Classe base para todos os personagens
-
 public estaVivo(): boolean{
         return this.vida > 0;
     }
