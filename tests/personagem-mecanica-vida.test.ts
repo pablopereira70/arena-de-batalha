@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { Personagem } from '../src/dominio/personagens/personagem.ts'
 
 class PersonagemTeste extends Personagem {
-    calcularDano(alvo: Personagem): number {
+    calcularDano(_alvo: Personagem): number {
         return 10
     }
 }
@@ -17,7 +17,8 @@ describe('Método estaVivo()', () => {
 
 
     it('deve retornar false quando o personagem estiver sem vida', () => {
-    const personagem = new PersonagemTeste('Guerreiro', 0, 20, 10)
+    const personagem = new PersonagemTeste('Guerreiro', 100, 20, 10)
+    personagem.receberDano(100)
 
     assert.strictEqual(personagem.estaVivo(), false)
 })
@@ -52,8 +53,9 @@ describe('Método receberDano()', () => {
 
 
     it('não deve receber dano quando estiver morto', () => {
-        const personagem = new PersonagemTeste('Guerreiro', 0, 20, 10)
-
+        const personagem = new PersonagemTeste('Guerreiro', 100, 20, 10)
+        
+        personagem.receberDano(100)
         personagem.receberDano(30)
 
         assert.strictEqual(personagem.vida, 0)
