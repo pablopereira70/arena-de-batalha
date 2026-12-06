@@ -54,7 +54,7 @@ Backlog incremental do projeto. Cada linha é uma funcionalidade verificável, c
 
 | ID | Tarefa | Tag | Critério de aceite | Status |
 | --- | --- | --- | --- | --- |
-| I1.1 | `Personagem` abstrata com atributos privados e getters | `ARQ` | `_nome`, `_vidaMaxima`, `_vida`, `_ataque`, `_defesa` encapsulados; `calcularDano()` abstrato; classe não instanciável | `[ ]` |
+| I1.1 | `Personagem` abstrata com atributos privados e getters | `ARQ` | `_nome`, `_vidaMaxima`, `_vida`, `_ataque`, `_defesa` encapsulados; `calcularDano()` abstrato; classe não instanciável | `[~]` |
 | I1.2 | Validações do construtor | `QUAL` | Nome vazio → `NomeInvalidoError`; vida/ataque/defesa negativos → `AtributoInvalidoError` | `[ ]` |
 | I1.3 | `receberDano()` e `estaVivo()` | `MEC` | Vida não fica negativa; `estaVivo()` retorna `false` em zero | `[ ]` |
 | I1.4 | `Guerreiro extends Personagem` | `ARQ` | Subclasse compila, herda getters e sobrescreve `calcularDano()` | `[ ]` |
