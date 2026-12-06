@@ -19,7 +19,9 @@ classDiagram
         +number vidaMaxima
         +number ataque
         +number defesa
-        +calcularDano(alvo) number
+        +calcularDano(alvo:Personagem) number
+        +estaVivo() boolean
+        +receberDano(valorDano: number) void
     }
 ```
 
