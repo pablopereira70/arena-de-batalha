@@ -1,14 +1,63 @@
-public estaVivo(): boolean{
+export abstract class Personagem{
+    private _nome:string
+    private _vidaMaxima:number
+    private _vida:number
+    private _ataque:number
+    private _defesa:number
+
+
+    constructor(nome:string, vidaMaxima:number, ataque:number, defesa:number ){
+        this._ataque = ataque
+        this._defesa = defesa
+        this._nome = nome
+        this._vida=vidaMaxima
+        this._vidaMaxima = vidaMaxima
+    }
+
+
+    get nome():string{
+        return this._nome
+    }
+
+
+    get vida():number{
+        return this._vida
+    }
+
+
+    get vidaMaxima():number{
+        return this._vidaMaxima
+    }
+
+
+    get ataque():number{
+        return this._ataque
+    }
+
+
+    get defesa():number{
+        return this._defesa
+    }
+
+
+    public estaVivo(): boolean{
         return this.vida > 0;
     }
+
     
-public receberDano(valorDano: number): void{
-        if(valorDano <=0 || !this.estaVivo()){
-            return;
-        }
-        this._vida -=valorDano;
-        
-        if(this._vida <0){
-            this._vida = 0;
-        }
+    public receberDano(valorDano: number): void{
+            if(valorDano <=0 || !this.estaVivo()){
+                return;
+            }
+            this._vida -=valorDano;
+            
+            if(this._vida <0){
+                this._vida = 0;
+            }
+    }
+    
+
+    abstract calcularDano(alvo:Personagem):number
+
 }
+
