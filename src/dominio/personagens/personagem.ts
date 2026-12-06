@@ -3,12 +3,12 @@ public estaVivo(): boolean{
     }
     
 public receberDano(valorDano: number): void{
-        if(valor <=0 || !this.estaVivo()){
+        if(valorDano <=0 || !this.estaVivo()){
             return;
         }
         this._vida -=valorDano;
         
-        if(this.vida <0){
+        if(this._vida <0){
             this._vida = 0;
         }
 }
