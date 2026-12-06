@@ -2,13 +2,13 @@ public estaVivo(): boolean{
         return this.vida > 0;
     }
     
-public receberDano(valor: number): void{
+public receberDano(valorDano: number): void{
         if(valor <=0 || !this.estaVivo()){
             return;
         }
-        this._vida -=valor;
+        this._vida -=valorDano;
         
-        if(this._vida <0){
+        if(this.vida <0){
             this._vida = 0;
         }
 }
