@@ -12,3 +12,10 @@ export class AtributoInvalidoError extends Error{
         this.name = "AtributoInvalidoError";
     }
 }
+
+export class ParticipanteInvalidoError extends Error{
+    constructor(message: string){
+        super(message);
+        this.name = "ParticipanteInvalidoError";
+    }
+}

@@ -1,4 +1,5 @@
 import { Personagem } from "../personagens/personagem.ts";
+import { ParticipanteInvalidoError } from "../excecoes.ts";
 
 export class Batalha{
     private _jogador1: Personagem;
@@ -8,6 +9,15 @@ export class Batalha{
     private _vencedor: Personagem | null;
 
     constructor(jogador1: Personagem, jogador2: Personagem){
+        if(jogador1 == jogador2){
+            throw new ParticipanteInvalidoError("jogadores idênticos!");
+        }
+
+        if(!jogador1.estaVivo() || !jogador2.estaVivo()){
+            throw new ParticipanteInvalidoError("jogador morto!");
+        }
+    
+
         this._jogador1 = jogador1;
         this._jogador2 = jogador2;   
         this._estado = "em andamento";
