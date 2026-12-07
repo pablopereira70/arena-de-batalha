@@ -3,7 +3,7 @@ import {Personagem, type GeradorAleatorio} from "./personagem.ts"
 
 
 export class Guerreiro extends Personagem{
-    private readonly _bonusDefesa: number;
+    private _bonusDefesa: number;
 
     constructor(bonusDefesa:number, nome:string, vidaMaxima:number, ataque:number, defesa:number, aleatorio: GeradorAleatorio = Math.random){
         super(nome,vidaMaxima, ataque, defesa, aleatorio);
