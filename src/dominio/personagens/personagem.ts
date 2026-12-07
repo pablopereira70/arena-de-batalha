@@ -10,11 +10,11 @@ export abstract class Personagem{
     private _vida:number
     private _ataque:number
     private _defesa:number
-    protected readonly _aleatorio: GeradorAleatorio
+    protected readonly _aleatorio: GeradorAleatorio;
 
 
 
-    constructor(nome:string, vidaMaxima:number, ataque:number, defesa:number,aleatorio: GeradorAleatorio = Math.random ){
+    constructor(nome:string, vidaMaxima:number, ataque:number, defesa:number,aleatorio: GeradorAleatorio = Math.random){
         if(nome.trim() === ""){
             throw new NomeInvalidoError();
         }
@@ -75,14 +75,14 @@ export abstract class Personagem{
 
     
     public receberDano(valorDano: number): void{
-            if(valorDano <=0 || !this.estaVivo()){
-                return;
-            }
-            this._vida -=valorDano;
+        if(valorDano <=0 || !this.estaVivo()){
+            return;
+        }
+        this._vida -=valorDano;
             
-            if(this._vida <0){
-                this._vida = 0;
-            }
+        if(this._vida <0){
+            this._vida = 0;
+        }
     }
     
 
