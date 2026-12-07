@@ -1,12 +1,16 @@
 # Diagrama de Classes — Arena de Batalha
+Estado atual do domínio:
 
-A preencher conforme o domínio evoluir. Itens do backlog que alteram este documento:
-
-- `I1.1` — `Personagem` (classe abstrata)
-
+- `I1.1` — `Personagem` (classe abstrata) 
+- `I1.3` - `Métodos estaVico e receberDano`
+- `I1.4` — `Guerreiro`
+- `I2.1` — `Mago`
+- `I2.4` — `atacar()` como template method
+- `I2.5` — `Jogo` (fachada)
 
 ```mermaid
 classDiagram
+    Personagem <|-- Guerreiro
     class Personagem {
         <<abstract>>
         -string _nome
@@ -23,13 +27,11 @@ classDiagram
         +estaVivo() boolean
         +receberDano(valorDano: number) void
     }
+    class Guerreiro{
+        +calcularDano(alvo) number
+    }
 ```
 
-
-- `I1.4` — `Guerreiro`
-- `I2.1` — `Mago`
-- `I2.4` — `atacar()` como template method
-- `I2.5` — `Jogo` (fachada)
 
 Regras: o domínio não importa a UI; atributos privados usam `_nomeAtributo`; exceções estendem `Error` e definem `name`.
 
