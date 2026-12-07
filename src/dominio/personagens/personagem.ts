@@ -1,15 +1,20 @@
 import { AtributoInvalidoError, NomeInvalidoError } from "../excecoes.ts"
 
 
+export type GeradorAleatorio = () => number
+
+
 export abstract class Personagem{
     private _nome:string
     private _vidaMaxima:number
     private _vida:number
     private _ataque:number
     private _defesa:number
+    protected readonly _aleatorio: GeradorAleatorio
 
 
-    constructor(nome:string, vidaMaxima:number, ataque:number, defesa:number ){
+
+    constructor(nome:string, vidaMaxima:number, ataque:number, defesa:number,aleatorio: GeradorAleatorio = Math.random ){
         if(nome.trim() === ""){
             throw new NomeInvalidoError();
         }
@@ -35,6 +40,7 @@ export abstract class Personagem{
         this._nome = nome
         this._vida=vidaMaxima
         this._vidaMaxima = vidaMaxima
+        this._aleatorio = aleatorio
     }
 
 
