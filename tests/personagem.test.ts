@@ -15,4 +15,25 @@ describe('Personagem (I1.1)', () => {
     assert.strictEqual(p.ataque, 12)
     assert.strictEqual(p.defesa, 8)
   })
+
+
+  it('deve causar dano ao atacar um personagem', () => {
+    const atacante = new PersonagemTeste('Thor', 100, 30, 10);
+    const alvo = new PersonagemTeste('Loki', 100, 20, 5);
+
+    atacante.atacar(alvo);
+
+    assert.strictEqual(alvo.vida, 95);
+});
+
+
+it('não deve atacar quando estiver morto', () => {
+    const atacante = new PersonagemTeste('Thor', 100, 30, 10);
+    const alvo = new PersonagemTeste('Loki', 100, 20, 5);
+
+    atacante.receberDano(100);
+    atacante.atacar(alvo);
+
+    assert.strictEqual(alvo.vida, 100);
+});
 })
