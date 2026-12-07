@@ -28,37 +28,73 @@ describe('Validações do construtor', () => {
     it ('deve lançar erro quando vida máxima for igual a 0', () => {
         assert.throws(() => {
             new PersonagemTeste('carlos', 0, 10, 15)
-        }, AtributoInvalidoError)
+        }, (erro) => {
+            if(erro instanceof AtributoInvalidoError){
+                assert.strictEqual(erro.name, "AtributoInvalidoError");
+                assert.strictEqual(erro.message, "Vida máxima inválida!");
+                return true;
+            }
+            
+            return false;
+        })
     })
 
 
     it ('deve lançar erro quando vida máxima for menor que 0', () => {
         assert.throws(() => {
             new PersonagemTeste('carlos', -10, 10, 15)
-        }, AtributoInvalidoError)
+        }, (erro) => {
+            if(erro instanceof AtributoInvalidoError){
+                assert.strictEqual(erro.name, "AtributoInvalidoError");
+                assert.strictEqual(erro.message, "Vida máxima inválida!");
+                return true;
+            }
+            
+            return false;
+        })
     })
 
 
     it ('deve lançar erro quando ataque for negativo', () => {
         assert.throws(() => {
             new PersonagemTeste('carlos', 100, -10, 15)
-        }, AtributoInvalidoError)
+        }, (erro) => {
+            if(erro instanceof AtributoInvalidoError){
+                assert.strictEqual(erro.name, "AtributoInvalidoError");
+                assert.strictEqual(erro.message, "Ataque inválido!");
+                return true;
+            }
+            
+            return false;
+        })
     })
 
 
     it ('deve lançar erro quando defesa for negativa', () => {
         assert.throws(() => {
             new PersonagemTeste('carlos', 100, 10, -15)
-        }, AtributoInvalidoError)
+        }, (erro) => {
+            if(erro instanceof AtributoInvalidoError){
+                assert.strictEqual(erro.name, "AtributoInvalidoError");
+                assert.strictEqual(erro.message, "Defesa inválida!");
+                return true;
+            }
+            
+            return false;
+        })
     })
 
 
-    it('deve aceitar ataque e defesa iguais a 0', () => {
-        const p = new PersonagemTeste('carlos', 100, 0, 0)
+    it('deve aceitar ataque igual a 0', () => {
+        const p = new PersonagemTeste('carlos', 100, 0, 10);
 
-        assert.strictEqual(p.ataque, 0)
-        assert.strictEqual(p.defesa, 0)
-        
+    assert.strictEqual(p.ataque, 0);
+    })
+
+    it('deve aceitar defesa igual a 0', () => {
+        const p = new PersonagemTeste('carlos', 100, 10, 0);
+
+        assert.strictEqual(p.defesa, 0);
     })
 })
 

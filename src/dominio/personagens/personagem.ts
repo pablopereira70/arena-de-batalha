@@ -15,8 +15,18 @@ export abstract class Personagem{
         }
 
         
-        if(vidaMaxima <= 0 || ataque < 0 || defesa < 0){
-            throw new AtributoInvalidoError();
+        if(vidaMaxima <= 0){
+            throw new AtributoInvalidoError("Vida máxima inválida!");
+        }
+        
+
+        if (ataque < 0){
+            throw new AtributoInvalidoError("Ataque inválido!");
+        }
+
+        
+        if(defesa < 0){
+            throw new AtributoInvalidoError("Defesa inválida!");
         }
 
 
