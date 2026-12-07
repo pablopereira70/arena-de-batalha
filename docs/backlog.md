@@ -56,10 +56,10 @@ Backlog incremental do projeto. Cada linha é uma funcionalidade verificável, c
 | --- | --- | --- | --- | --- |
 | I1.1 | `Personagem` abstrata com atributos privados e getters | `ARQ` | `_nome`, `_vidaMaxima`, `_vida`, `_ataque`, `_defesa` encapsulados; `calcularDano()` abstrato; classe não instanciável | `[~]` |
 | I1.2 | Validações do construtor | `QUAL` | Nome vazio → `NomeInvalidoError`; vida/ataque/defesa negativos → `AtributoInvalidoError` | `[~]` |
-| I1.3 | `receberDano()` e `estaVivo()` | `MEC` | Vida não fica negativa; `estaVivo()` retorna `false` em zero | `[~]` |
+| I1.3 | `receberDano()` e `estaVivo()` | `MEC` | Vida não fica negativa; `estaVivo()` retorna `false` em zero | `[x]` |
 | I1.4 | `Guerreiro extends Personagem` | `ARQ` | Subclasse compila, herda getters e sobrescreve `calcularDano()` | `[~]` |
-| I1.5 | Valores e bônus de defesa do Guerreiro | `MEC` | Bônus aplicado no cálculo de dano recebido | `[ ]` |
-| I1.6 | `Batalha` 1x1 com turno alternado | `MEC` | Estado em andamento/encerrada; turno atual e vencedor expostos | `[ ]` |
+| I1.5 | Valores e bônus de defesa do Guerreiro | `MEC` | Bônus aplicado no cálculo de dano recebido | `[x]` |
+| I1.6 | `Batalha` 1x1 com turno alternado | `MEC` | Estado em andamento/encerrada; turno atual e vencedor expostos | `[~]` |
 | I1.7 | `atacar()` aplicando dano e encerrando a batalha | `MEC` | Vida do alvo reduzida; vida zero encerra e define vencedor | `[ ]` |
 | I1.8 | `BatalhaEncerradaError` | `QUAL` | Agir depois do fim lança exceção com `name` definido | `[ ]` |
 | I1.9 | Tela de setup (nome + classe) | `UI` | Cria personagens válidos; erro de validação aparece na tela | `[ ]` |
