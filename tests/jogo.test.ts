@@ -4,6 +4,7 @@ import { Jogo } from "../src/dominio/jogo.ts";
 import { Batalha } from "../src/dominio/batalhas/batalha.ts";
 import { Guerreiro } from "../src/dominio/personagens/guerreiro.ts";
 import { Mago } from "../src/dominio/personagens/mago.ts";
+import { Arqueiro } from "../src/dominio/personagens/arqueiro.ts";
 import { AcaoInvalidaError } from "../src/dominio/excecoes.ts";
 
 describe("Jogo (I2.5)", () => {
@@ -22,10 +23,22 @@ describe("Jogo (I2.5)", () => {
         const jogo = new Jogo("Duelo", 2);
 
         assert.throws(
-            () => jogo.criarPersonagem("X", "Arqueiro"),
+            () => jogo.criarPersonagem("X", "Paladino"),
             AcaoInvalidaError,
         );
         assert.strictEqual(jogo.contarPersonagens(), 0);
+    });
+
+    it("cria Arqueiro com os atributos base (I2.16)", () => {
+        const jogo = new Jogo("Duelo", 2);
+
+        jogo.criarPersonagem("Robin", "Arqueiro");
+
+        const arqueiro = jogo.personagens[0];
+        assert.ok(arqueiro instanceof Arqueiro);
+        assert.strictEqual(arqueiro.vidaMaxima, 85);
+        assert.strictEqual(arqueiro.ataque, 30);
+        assert.strictEqual(arqueiro.defesa, 4);
     });
 
     it("respeita o limite de personagens", () => {
