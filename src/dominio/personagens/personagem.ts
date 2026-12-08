@@ -86,6 +86,15 @@ export abstract class Personagem{
     }
 
 
+    public recuperarVida(valorCura: number): void{
+        if(valorCura <= 0 || !this.estaVivo()){
+            return;
+        }
+        this._vida = Math.min(this._vidaMaxima, this._vida + valorCura);
+    }
+
+    
+
     public atacar(alvo:Personagem): void{
         if(this.estaVivo()){
             this.prepararAtaque();
