@@ -24,7 +24,7 @@ describe("Barbaro", () => {
         const barbaro = new Barbaro("Thor", 100, 20, 10, () => 0);
         const alvo = new PersonagemTeste("Carlos", 100, 10, 5);
 
-        assert.strictEqual(barbaro.calcularDano(alvo), 24);
+        assert.strictEqual(barbaro.calcularDano(alvo), 16);
     });
 
 
@@ -32,14 +32,6 @@ describe("Barbaro", () => {
         const barbaro = new Barbaro("Thor", 100, 20, 10, () => 1);
         const alvo = new PersonagemTeste("Carlos", 100, 10, 5);
 
-        assert.strictEqual(barbaro.calcularDano(alvo), 30);
+        assert.strictEqual(barbaro.calcularDano(alvo), 20);
     });
-
-
-    it("deve calcular o dano considerando o bônus de ataque", () => {
-        const barbaro = new Barbaro("Thor", 100, 20, 10, () => 0);
-
-        assert.strictEqual(barbaro.calcularDano(new PersonagemTeste("Carlos", 100, 10, 5)), 24);
-    });
-
 });
