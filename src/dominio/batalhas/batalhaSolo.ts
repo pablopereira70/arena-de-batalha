@@ -1,7 +1,21 @@
 import { Personagem, type GeradorAleatorio } from "../personagens/personagem.ts";
 import { Guerreiro } from "../personagens/guerreiro.ts";
+import { Mago } from "../personagens/mago.ts";
+import { Arqueiro } from "../personagens/arqueiro.ts";
+import { Vampiro } from "../personagens/vampiro.ts";
+import { Barbaro } from "../personagens/barbaro.ts";
 import { Batalha } from "./batalha.ts";
 import { BatalhaEncerradaError, BatalhaSemVencedorError } from "../excecoes.ts";
+
+const classesDeOponentes = ["Guerreiro", "Mago", "Arqueiro", "Vampiro", "Barbaro"];
+
+const nomesPorClasse: Record<string, string[]> = {
+    Guerreiro: ["Ogro", "Goblin", "Troll"],
+    Mago: ["Bruxo", "Feiticeiro", "Xamã"],
+    Arqueiro: ["Caçador", "Batedor", "Atirador"],
+    Vampiro: ["Morcego", "Sanguessuga", "Nosferatu"],
+    Barbaro: ["Bruto", "Selvagem", "Berserker"],
+};
 
 export class BatalhaSolo extends Batalha {
     private _vitorias: number;
@@ -69,13 +83,31 @@ export class BatalhaSolo extends Batalha {
 
 
     private static gerarOponente(aleatorio: GeradorAleatorio, vitorias: number): Personagem {
-        const nomes = ["Ogro", "Goblin", "Troll", "Assassino", "Besta", "Espectro"];
+        const indiceClasse = Math.floor(aleatorio() * classesDeOponentes.length);
+        const classe = classesDeOponentes[indiceClasse];
+        const nomes = nomesPorClasse[classe];
         const nome = nomes[Math.floor(aleatorio() * nomes.length)];
 
         const vidaMaxima = 50 + Math.floor(aleatorio() * 20) + vitorias * 30;
         const ataque = 8 + Math.floor(aleatorio() * 8) + vitorias * 3;
         const defesa = Math.floor(aleatorio() * 2);
 
-        return new Guerreiro(0, nome, vidaMaxima, ataque, defesa, aleatorio);
+        if (classe === "Mago") {
+            return new Mago(nome, vidaMaxima, ataque, defesa, 40 + vitorias * 5, aleatorio);
+        }
+
+        if (classe === "Arqueiro") {
+            return new Arqueiro(nome, vidaMaxima, ataque, defesa, undefined, aleatorio);
+        }
+
+        if (classe === "Vampiro") {
+            return new Vampiro(nome, vidaMaxima, ataque, defesa, undefined, aleatorio);
+        }
+
+        if (classe === "Barbaro") {
+            return new Barbaro(nome, vidaMaxima, ataque, defesa, aleatorio);
+        }
+
+        return new Guerreiro(Math.floor(vitorias / 2), nome, vidaMaxima, ataque, defesa, aleatorio);
     }
 }
