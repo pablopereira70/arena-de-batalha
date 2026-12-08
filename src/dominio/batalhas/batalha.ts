@@ -2,7 +2,7 @@ import { Personagem } from "../personagens/personagem.ts";
 import { ParticipanteInvalidoError } from "../excecoes.ts";
 import { BatalhaEncerradaError } from "../excecoes.ts";
 
-export class Batalha{
+export abstract class Batalha{
     private _jogador1: Personagem;
     private _jogador2: Personagem;
     private _estado: "em andamento" | "encerrada";
