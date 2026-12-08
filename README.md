@@ -31,7 +31,9 @@ Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/backl
 
 ## Diferenciais Criativos
 
-A preencher pela equipe (decisão coletiva).
+- **Web Pokémon:** Batalha turn-based inspirada no clássico jogo Pokémon de navegador, implementada com HTML/CSS/TypeScript puro
+
+- **Interface visual:** Vídeo de fundo, sprites de personagens e feedback em tempo real com logs de batalha
 
 ## Contribuições
 **Pablo(geral)**
