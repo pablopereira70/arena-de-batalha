@@ -82,21 +82,21 @@ Backlog incremental do projeto. Cada linha é uma funcionalidade verificável, c
 | I2.9 | Usabilidade: foco, teclado e mensagens | `UI` | Ações acessíveis por teclado; foco não se perde após atacar | `[ ]` |
 | I2.10 | Integração final do fluxo | `QUAL` | Setup → batalha → resultado sem erro no console; build e testes verdes | `[x]` |
 | I2.11 | Batalha em equipe 2x2 | `MEC` | Times A/B; turnos 1→4 pulando mortos; alvo aleatório entre inimigos vivos; vencedor do time | `[~]` |
-| I2.12 | Modo sobrevivência progressivo | `MEC` | Oponente mais forte após cada vitória; jogador perde ao morrer; contador de vitórias | `[~]` |
+| I2.12 | Modo sobrevivência progressivo | `MEC` | Oponente mais forte e de classe variada após cada vitória; jogador perde ao morrer; contador de vitórias | `[x]` |
 | I2.13 | Seleção de modos na interface | `UI` | Botões Duelo/Equipe/Sobrevivência criam o `Jogo` correto | `[x]` |
 | I2.14 | Testes da Batalha em equipe | `QUAL` | Turnos 1→4, alvo, morte e vencedor determinísticos | `[ ]` |
-| I2.15 | Testes do modo sobrevivência | `QUAL` | Troca de oponente, vitórias e derrota determinísticos | `[ ]` |
+| I2.15 | Testes do modo sobrevivência | `QUAL` | Classes variadas, troca de oponente, crescimento, vitórias e derrota determinísticos | `[x]` |
 | I2.16 | `Arqueiro extends Personagem` | `ARQ` | Subclasse com atributos próprios, opção no setup e testes | `[x]` |
 | I2.17 | Regra do Arqueiro: dano crítico passivo | `MEC` | Chance e dano do crítico definidos; RNG injetado; log na arena | `[x]` |
-| I2.18 | `Vampiro extends Personagem` | `ARQ` | Subclasse com atributos próprios, opção no setup e testes | `[?]` |
-| I2.19 | Regra do Vampiro: recuperar vida ativo | `MEC` | Gatilho, custo, valor e teto da cura definidos; teste determinístico; log na arena | `[?]` |
-| I2.20 | `Bárbaro extends Personagem` | `ARQ` | Subclasse com atributos próprios, opção no setup e testes | `[?]` |
-| I2.21 | Regra do Bárbaro: ataque crescente passivo | `MEC` | Valor, acúmulo e duração do bônus definidos; teste determinístico; log na arena | `[?]` |
-| I2.22 | Botão "Recuperar Vida" do Vampiro | `UI` | Visível só para Vampiro; custo/condição exibidos; desabilitado quando não puder usar | `[?]` |
+| I2.18 | `Vampiro extends Personagem` | `ARQ` | Subclasse com atributos próprios, opção no setup e testes | `[x]` |
+| I2.19 | Regra do Vampiro: dreno e cura ativa | `MEC` | Dreno de 30% ao atacar; botão cura 20 e consome o turno; teto de vida máxima; testes e log na arena | `[x]` |
+| I2.20 | `Bárbaro extends Personagem` | `ARQ` | Subclasse com atributos próprios, opção no setup e testes | `[x]` |
+| I2.21 | Regra do Bárbaro: ataque crescente passivo | `MEC` | Ganha +1 a +3 ao receber dano, com teto de +20; testes e log na arena | `[x]` |
+| I2.22 | Botão "Recuperar Vida" do Vampiro | `UI` | Visível só para Vampiro; mostra +20; desabilitado com vida cheia, no automático ou com batalha encerrada | `[x]` |
 
 > `I2.10`: fluxo implementado e build/test verdes; conferir o console do navegador antes da entrega.
 
-> `I2.16`–`I2.17`: Arqueiro concluído — 20% de crítico, dano igual à vida atual do alvo e defesa aplicada. `I2.18`–`I2.22`: Vampiro (habilidade ativa) e Bárbaro (passivo) seguem `[?]` até definir valores e atributos; se não couber no prazo, mover para "Fora de escopo" como `[-]`, sem apagar.
+> `I2.16`–`I2.22`: Arqueiro (crítico de 20%), Vampiro (dreno de 30% + cura ativa de 20) e Bárbaro (bônus de ataque ao receber dano) concluídos e integrados à UI.
 
 ---
 
