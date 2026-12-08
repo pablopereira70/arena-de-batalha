@@ -35,11 +35,28 @@ A preencher pela equipe (decisão coletiva).
 
 ## Contribuições
 
-A preencher individualmente por integrante.
+**Eduardo(mecânica)**
+- Implementação dos métodos de ataque, recebimento de dano e verificação de vida da classe `Personagem`
+- Implementação da mecânica de gerenciamento, recuperação, perda de vida e vida máxima da classe `Personagem` 
+- Implementação da mecânica de defesa e bônus defesa da classe `Guerreiro`
+- Implementação do controle de turnos, ataques, vencedor e encerramento da batalha da classe `Batalha`
+- Implementação da criação e contagem de personagens da classe `Jogo`
+
+**Eduardo(qualidade)**
+- Criação de testes para verificar a inicialização e as propriedades da classe `Personagem`.
+- Criação de testes para verificar o recebimento de dano, recuperação de vida e comportamento de ataque dos personagens.
+- Criação de testes para verificar o cálculo de dano e o bônus de defesa da classe `Guerreiro`.
+- Criação de testes para verificar a execução dos turnos, identificação do vencedor e encerramento da classe `Batalha`.
+- Criação de testes para verificar o lançamento de exceções em situações inválidas.
+- Implementação de validações no construtor da classe `Personagem`.
+- Implementação de validações no construtor da classe `Batalha`.
 
 ## Utilização de IA
 
-A preencher individualmente por integrante.
+**Eduardo**
+- Esclarecer dúvidas sobre TypeScript e Programação Orientada a Objetos
+- Analisar códigos, identificar possíveis erros e avaliar melhorias
+- Compreender a criação de testes e o tratamento de exceções.
 
 ## Execução
 
