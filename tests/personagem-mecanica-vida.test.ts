@@ -61,3 +61,36 @@ describe('Método receberDano()', () => {
         assert.strictEqual(personagem.vida, 0)
     })
 })
+
+
+describe('Método recuperarVida()', () => {
+    it('deve recuperar a vida respeitando a vida máxima', () => {
+        const personagem = new PersonagemTeste('Guerreiro', 100, 20, 10)
+
+        personagem.receberDano(30)
+        personagem.recuperarVida(20)
+        assert.strictEqual(personagem.vida, 90)
+
+        personagem.recuperarVida(20)
+        assert.strictEqual(personagem.vida, 100)
+    })
+
+    it('não deve curar personagem morto', () => {
+        const personagem = new PersonagemTeste('Guerreiro', 100, 20, 10)
+
+        personagem.receberDano(100)
+        personagem.recuperarVida(50)
+
+        assert.strictEqual(personagem.vida, 0)
+    })
+
+    it('não deve curar com valor negativo ou zero', () => {
+        const personagem = new PersonagemTeste('Guerreiro', 100, 20, 10)
+
+        personagem.receberDano(30)
+        personagem.recuperarVida(-10)
+        personagem.recuperarVida(0)
+
+        assert.strictEqual(personagem.vida, 70)
+    })
+})
