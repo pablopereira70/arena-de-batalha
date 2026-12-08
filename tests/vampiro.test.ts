@@ -76,4 +76,16 @@ describe("Vampiro (I2.18)", () => {
         assert.throws(() => new Vampiro("Drácula", 95, 25, 3, -0.1), AtributoInvalidoError);
         assert.throws(() => new Vampiro("Drácula", 95, 25, 3, 1.1), AtributoInvalidoError);
     });
+
+
+    it("expõe recuperarVida público para curar a si mesmo", () => {
+        const vampiro = new Vampiro("Drácula", 95, 25, 3);
+
+        vampiro.receberDano(50);      // 95 - (50 - 3) = 48
+        vampiro.recuperarVida(20);
+        assert.strictEqual(vampiro.vida, 68);
+
+        vampiro.recuperarVida(1000);  // respeita o teto
+        assert.strictEqual(vampiro.vida, 95);
+    });
 });

@@ -1,6 +1,5 @@
 import { AtributoInvalidoError, NomeInvalidoError } from "../excecoes.ts"
 
-
 export type GeradorAleatorio = () => number
 
 
@@ -86,7 +85,7 @@ export abstract class Personagem{
     }
 
 
-    public recuperarVida(valorCura: number): void{
+    protected recuperarVida(valorCura: number): void{
         if(valorCura <= 0 || !this.estaVivo()){
             return;
         }
@@ -108,6 +107,7 @@ export abstract class Personagem{
     
 
     abstract calcularDano(alvo:Personagem):number
+
 }
 
 

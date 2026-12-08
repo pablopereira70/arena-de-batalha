@@ -6,7 +6,16 @@ class PersonagemTeste extends Personagem {
     calcularDano(_alvo: Personagem): number {
         return 10
     }
+
+
+    public override recuperarVida(valorCura: number): void {
+        super.recuperarVida(valorCura)
+    }
+    
 }
+
+
+
 
 describe('Método estaVivo()', () => {
     it('deve retornar true quando o personagem tiver vida', () => {

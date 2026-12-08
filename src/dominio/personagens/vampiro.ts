@@ -29,10 +29,20 @@ export class Vampiro extends Personagem {
     }
 
 
+
     public receberDano(valorDano: number): void {
         super.receberDano(valorDano - this.defesa);
     }
 
+
+    public override recuperarVida(valorCura: number): void{
+        if(!(this instanceof Vampiro)){
+            return;
+        }
+        super.recuperarVida(valorCura);
+    }
+
+    
 
     public override atacar(alvo: Personagem): void {
        
