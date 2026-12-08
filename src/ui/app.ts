@@ -3,6 +3,7 @@ import {Jogo} from "../dominio/jogo"
 import type { Personagem } from "../dominio/personagens/personagem";
 import { Guerreiro } from "../dominio/personagens/guerreiro";
 import { Mago, custo_mana } from "../dominio/personagens/mago";
+import { Arqueiro } from "../dominio/personagens/arqueiro";
 
 let jogo : Jogo;
 
@@ -46,6 +47,7 @@ function mostrarTelaJogador(raiz: HTMLElement): void {
         <select id="classe">
           <option value="Guerreiro">Guerreiro</option>
           <option value="Mago">Mago</option>
+          <option value="Arqueiro">Arqueiro</option>
         </select>
       </label>
       <button id="btn-proximo">Próximo</button>
@@ -107,16 +109,19 @@ function escapar(texto: string): string {
 
 function classeDoPersonagem(personagem: Personagem): string {
   if (personagem instanceof Mago) return "mago";
+  if (personagem instanceof Arqueiro) return "arqueiro";
   if (personagem instanceof Guerreiro) return "guerreiro";
   return "guerreiro";
 }
 
 function nomeDaClasse(personagem: Personagem): string {
-  return personagem instanceof Mago ? "Mago" : "Guerreiro";
+  if (personagem instanceof Mago) return "Mago";
+  if (personagem instanceof Arqueiro) return "Arqueiro";
+  return "Guerreiro";
 }
 
 function spriteDoPersonagem(personagem: Personagem): string {
-  return `/characters/${classeDoPersonagem(personagem)}.png`;
+  return `${import.meta.env.BASE_URL}characters/${classeDoPersonagem(personagem)}.png`;
 }
 
 function animarAtaque(elemento: HTMLElement, deslocamentoY: number): void {
@@ -342,7 +347,8 @@ function mostrarTelaArena(raiz: HTMLElement, batalha: Batalha, modo: "manual" | 
       if (spriteAlvo) animarDano(spriteAlvo);
 
       const atingido = todosAntes[alvo.indice];
-      if (atingido) adicionarMensagem(`${atacante.nome} causou ${alvo.perda} de dano em ${atingido.nome}.`);
+      const critico = atacante instanceof Arqueiro && atacante.ultimoAtaqueCritico;
+      if (atingido) adicionarMensagem(`${atacante.nome} causou ${alvo.perda} de dano em ${atingido.nome}${critico ? " (crítico!)" : ""}.`);
     }
 
     window.setTimeout(() => {
