@@ -1,0 +1,89 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { Jogo } from "../src/dominio/jogo.ts";
+import { Batalha } from "../src/dominio/batalhas/batalha.ts";
+import { Guerreiro } from "../src/dominio/personagens/guerreiro.ts";
+import { Mago } from "../src/dominio/personagens/mago.ts";
+import { AcaoInvalidaError } from "../src/dominio/excecoes.ts";
+
+describe("Jogo (I2.5)", () => {
+    it("cria Guerreiro e Mago a partir do tipo informado", () => {
+        const jogo = new Jogo("Duelo", 2);
+
+        jogo.criarPersonagem("Thor", "Guerreiro");
+        jogo.criarPersonagem("Merlin", "Mago");
+
+        assert.strictEqual(jogo.contarPersonagens(), 2);
+        assert.ok(jogo.personagens[0] instanceof Guerreiro);
+        assert.ok(jogo.personagens[1] instanceof Mago);
+    });
+
+    it("lança erro para classe desconhecida", () => {
+        const jogo = new Jogo("Duelo", 2);
+
+        assert.throws(
+            () => jogo.criarPersonagem("X", "Arqueiro"),
+            AcaoInvalidaError,
+        );
+        assert.strictEqual(jogo.contarPersonagens(), 0);
+    });
+
+    it("respeita o limite de personagens", () => {
+        const jogo = new Jogo("Duelo", 2);
+
+        jogo.criarPersonagem("Thor", "Guerreiro");
+        jogo.criarPersonagem("Loki", "Guerreiro");
+
+        assert.throws(
+            () => jogo.criarPersonagem("Odin", "Guerreiro"),
+            AcaoInvalidaError,
+        );
+    });
+
+    it("lança erro para quantidade máxima inválida", () => {
+        assert.throws(() => new Jogo("Duelo", 0), AcaoInvalidaError);
+    });
+
+    it("exige dois personagens para iniciar o duelo", () => {
+        const jogo = new Jogo("Duelo", 2);
+
+        jogo.criarPersonagem("Thor", "Guerreiro");
+
+        assert.throws(() => jogo.iniciarBatalha(), AcaoInvalidaError);
+    });
+
+    it("inicia a batalha com os personagens criados", () => {
+        const jogo = new Jogo("Duelo", 2);
+
+        jogo.criarPersonagem("Thor", "Guerreiro");
+        jogo.criarPersonagem("Merlin", "Mago");
+
+        const batalha = jogo.iniciarBatalha();
+
+        assert.ok(batalha instanceof Batalha);
+        assert.strictEqual(batalha.jogador1, jogo.personagens[0]);
+        assert.strictEqual(batalha.jogador2, jogo.personagens[1]);
+    });
+
+    it("encerra o duelo com um vencedor", () => {
+        const jogo = new Jogo("Duelo", 2);
+
+        jogo.criarPersonagem("Thor", "Guerreiro");
+        jogo.criarPersonagem("Merlin", "Mago");
+
+        const batalha = jogo.iniciarBatalha();
+        batalha.batalhar();
+
+        assert.strictEqual(batalha.estado, "encerrada");
+        assert.ok(batalha.vencedor !== null);
+    });
+
+    it("bloqueia batalha fora do modo Duelo", () => {
+        const jogo = new Jogo("Sobrevivência", 2);
+
+        jogo.criarPersonagem("Thor", "Guerreiro");
+        jogo.criarPersonagem("Merlin", "Mago");
+
+        assert.throws(() => jogo.iniciarBatalha(), AcaoInvalidaError);
+    });
+});

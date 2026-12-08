@@ -2,7 +2,7 @@
 Estado atual do domínio:
 
 - `I1.1` — `Personagem` (classe abstrata) 
-- `I1.3` - `Métodos estaVico e receberDano`
+- `I1.3` - `Métodos estaVivo() e receberDano()`
 - `I1.4` — `Guerreiro`
 - `I2.1` — `Mago`
 - `I2.4` — `atacar()` como template method

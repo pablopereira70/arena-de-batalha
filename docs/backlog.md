@@ -60,8 +60,8 @@ Backlog incremental do projeto. Cada linha é uma funcionalidade verificável, c
 | I1.4 | `Guerreiro extends Personagem` | `ARQ` | Subclasse compila, herda getters e sobrescreve `calcularDano()` | `[~]` |
 | I1.5 | Valores e bônus de defesa do Guerreiro | `MEC` | Bônus aplicado no cálculo de dano recebido | `[x]` |
 | I1.6 | `Batalha` 1x1 com turno alternado | `MEC` | Estado em andamento/encerrada; turno atual e vencedor expostos | `[~]` |
-| I1.7 | `atacar()` aplicando dano e encerrando a batalha | `MEC` | Vida do alvo reduzida; vida zero encerra e define vencedor | `[ ]` |
-| I1.8 | `BatalhaEncerradaError` | `QUAL` | Agir depois do fim lança exceção com `name` definido | `[ ]` |
+| I1.7 | `atacar()` aplicando dano e encerrando a batalha | `MEC` | Vida do alvo reduzida; vida zero encerra e define vencedor | `[~]` |
+| I1.8 | `BatalhaEncerradaError` | `QUAL` | Agir depois do fim lança exceção com `name` definido | `[~]` |
 | I1.9 | Tela de setup (nome + classe) | `UI` | Cria personagens válidos; erro de validação aparece na tela | `[~]` |
 | I1.10 | Arena: barras de vida, log `aria-live`, botão atacar | `UI` | Estado da batalha visível e atualizado a cada turno | `[~]` |
 | I1.11 | Exibir exceções na interface | `UI` | `try/catch` mostra a mensagem no log sem quebrar a tela | `[~]` |
@@ -71,11 +71,11 @@ Backlog incremental do projeto. Cada linha é uma funcionalidade verificável, c
 
 | ID | Tarefa | Tag | Critério de aceite | Status |
 | --- | --- | --- | --- | --- |
-| I2.1 | `Mago extends Personagem` com `_mana` e override | `ARQ` | Mana encapsulada; `calcularDano()` sobrescrito | `[ ]` |
-| I2.2 | Regra de magia: custo de mana e dano mágico | `MEC` | Magia consome mana; sem mana a ação é bloqueada | `[ ]` |
-| I2.3 | `ManaInsuficienteError` | `QUAL` | Exceção com `name` e mensagem clara | `[ ]` |
-| I2.4 | `atacar()` como template method | `ARQ` | Base chama `calcularDano()` abstrato; subclasses não duplicam `atacar()` | `[ ]` |
-| I2.5 | `Jogo.criarPersonagem(tipo, nome)` | `ARQ` | Fachada mapeia tipo → classe; tipo inválido → `AcaoInvalidaError` | `[ ]` |
+| I2.1 | `Mago extends Personagem` com `_mana` e override | `ARQ` | Mana encapsulada; `calcularDano()` sobrescrito | `[~]` |
+| I2.2 | Regra de magia: custo de mana e dano mágico | `MEC` | Magia consome mana; sem mana a ação é bloqueada | `[~]` |
+| I2.3 | `ManaInsuficienteError` | `QUAL` | Exceção com `name` e mensagem clara | `[~]` |
+| I2.4 | `atacar()` como template method | `ARQ` | Base chama `calcularDano()` abstrato; subclasses não duplicam `atacar()` | `[~]` |
+| I2.5 | `Jogo.criarPersonagem(tipo, nome)` | `ARQ` | Fachada mapeia tipo → classe; tipo inválido → `AcaoInvalidaError` | `[~]` |
 | I2.6 | Botão "Habilidade" com custo de mana | `UI` | Visível só para quem tem; custo exibido; desabilitado sem mana | `[ ]` |
 | I2.7 | `classes.test.ts` percorrendo `Personagem[]` | `QUAL` | Mesmo laço prova o polimorfismo das classes pela tipo base | `[ ]` |
 | I2.8 | Identidade visual da arena | `UI` | Paleta, tipografia e layout responsivo definidos | `[ ]` |

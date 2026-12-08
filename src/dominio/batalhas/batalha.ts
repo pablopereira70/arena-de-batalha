@@ -1,6 +1,8 @@
 import { Personagem } from "../personagens/personagem.ts";
-import { ParticipanteInvalidoError } from "../excecoes.ts";
-import { BatalhaEncerradaError } from "../excecoes.ts";
+import { ParticipanteInvalidoError, BatalhaEncerradaError, BatalhaSemVencedorError } from "../excecoes.ts";
+
+const limite_turnos = 1000
+
 
 export class Batalha{
     private _jogador1: Personagem;
@@ -83,15 +85,19 @@ export class Batalha{
     }
 
 
-    public batalhar(): void{
+        public batalhar(): void{
         if(this._estado === "encerrada"){
             throw new BatalhaEncerradaError("batalha encerrada!");
         }
 
-
-        while(this._jogador1.estaVivo() && this._jogador2.estaVivo()){
+        let turnos = 0;
+        while (this._jogador1.estaVivo() && this._jogador2.estaVivo()) {
+            if (turnos >= limite_turnos) {
+                throw new BatalhaSemVencedorError("A batalha excedeu o limite de turnos sem vencedor.");
+            }
             this.atacar();
+            turnos++;
         }
     }
 }
-
+ 
