@@ -30,7 +30,9 @@ describe("Mago (I2.1)", () => {
         mago.atacar(alvo);
 
         assert.strictEqual(mago.mana, 60 - custo_mana);
-        assert.strictEqual(alvo.vida, 76);
+        // Dano: 34 (base com RNG 0.5) + 15 (bônus da mana) - 10 (defesa + bônus) = 39.
+        // Vida final: 100 - 39 = 61.
+        assert.strictEqual(alvo.vida, 61);
     });
 
     it("bloqueia a magia quando a mana acaba", () => {
@@ -45,6 +47,25 @@ describe("Mago (I2.1)", () => {
 
         assert.strictEqual(mago.mana, 0);
         assert.throws(() => mago.atacar(alvo), ManaInsuficienteError);
+    });
+
+    it("recupera mana sem ultrapassar a mana máxima", () => {
+        const mago = new Mago("Merlin", 90, 25, 3, 60);
+        const alvo = new Guerreiro(5, "Alvo", 10000, 20, 5);
+
+        for (let i = 0; i < 4; i++) {
+            mago.atacar(alvo);
+        }
+        assert.strictEqual(mago.mana, 20);
+
+        mago.recuperarMana();
+        assert.strictEqual(mago.mana, 40);
+
+        mago.recuperarMana();
+        assert.strictEqual(mago.mana, 60);
+
+        mago.recuperarMana();
+        assert.strictEqual(mago.mana, 60);
     });
 
     it("reduz o dano recebido pela defesa", () => {
