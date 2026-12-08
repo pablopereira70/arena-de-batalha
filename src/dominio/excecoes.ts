@@ -28,3 +28,27 @@ export class BatalhaEncerradaError extends Error{
         this.name = "BatalhaEncerradaError";
     }
 }
+
+
+export class AcaoInvalidaError extends Error {
+    constructor(message: string) {
+        super(message);
+        this.name = "AcaoInvalidaError";
+    }
+}
+
+
+export class BatalhaSemVencedorError extends Error {
+    constructor(message: string) {
+        super(message);
+        this.name = "BatalhaSemVencedorError";
+    }
+}
+
+
+export class ManaInsuficienteError extends Error {
+    constructor(message: string) {
+        super(message);
+        this.name = "ManaInsuficienteError";
+    }
+}

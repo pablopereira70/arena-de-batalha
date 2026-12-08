@@ -88,13 +88,17 @@ export abstract class Personagem{
 
     public atacar(alvo:Personagem): void{
         if(this.estaVivo()){
+            this.prepararAtaque();
             alvo.receberDano(this.calcularDano(alvo))
         }
+    }
+
+
+    protected prepararAtaque(): void {
     }
     
 
     abstract calcularDano(alvo:Personagem):number
-
 }
 
 
