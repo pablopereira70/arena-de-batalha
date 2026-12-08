@@ -31,9 +31,20 @@ Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/backl
 
 ## Diferenciais Criativos
 
-A preencher pela equipe (decisão coletiva).
+- **Web Pokémon:** Batalha turn-based inspirada no clássico jogo Pokémon de navegador, implementada com HTML/CSS/TypeScript puro
+
+- **Interface visual:** Vídeo de fundo, sprites de personagens e feedback em tempo real com logs de batalha
 
 ## Contribuições
+**Pablo(geral)**
+- Organização e estruturação do projeto (pastas, arquivos, separação domínio/UI)
+- Documentação do fluxo de trabalho e convenções de `commit`/`branch`
+- Criação e divisão das tarefas no `backlog`
+
+**Pablo(interface)**
+- Implementação da tela inicial com botão "Jogar"
+- Implementação da tela de setup (nome e classe dos jogadores) com navegação entre os Jogadores
+- Implementação dos estilos CSS completos (layout, formulários, botões)
 
 **Eduardo(mecânica)**
 - Implementação dos métodos de ataque, recebimento de dano e verificação de vida da classe `Personagem`
@@ -52,6 +63,12 @@ A preencher pela equipe (decisão coletiva).
 - Implementação de validações no construtor da classe `Batalha`.
 
 ## Utilização de IA
+
+**Pablo**
+- Assistência na Criação e decisão da organização do repositório através de exemplos de estruturas similares
+- Planejamento de implementações, instigando a IA a identificar etapas menores e incrementos viáveis
+- Estudar DOM, HTML e CSS para implementação da arena
+- Implementação da arena (sprites, barras de vida, logs de batalha) e estilização visual
 
 **Eduardo**
 - Esclarecer dúvidas sobre TypeScript e Programação Orientada a Objetos
