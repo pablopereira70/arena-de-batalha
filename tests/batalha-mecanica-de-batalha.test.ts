@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { Personagem } from "../src/dominio/personagens/personagem.ts";
 import { Batalha } from "../src/dominio/batalhas/batalha.ts";
+import { BatalhaEncerradaError } from "../src/dominio/excecoes.ts";
 
 class PersonagemTeste extends Personagem {
     private _dano: number;
@@ -68,4 +69,19 @@ describe("Testes do método batalhar", () => {
         assert.strictEqual(jogador2.vida, 0);
         assert.strictEqual(batalha.turnoAtual, jogador1);
     });
+
+
+    it("deve lançar erro ao tentar executar uma batalha encerrada", () => {
+    const jogador1 = new PersonagemTeste("Carlos", 10, 10);
+    const jogador2 = new PersonagemTeste("João", 10, 5);
+
+    const batalha = new Batalha(jogador1, jogador2);
+
+    batalha.batalhar();
+
+    assert.throws(
+        () => batalha.batalhar(),
+        BatalhaEncerradaError
+    );
+});
 });

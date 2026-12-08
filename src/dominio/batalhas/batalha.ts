@@ -1,5 +1,6 @@
 import { Personagem } from "../personagens/personagem.ts";
 import { ParticipanteInvalidoError } from "../excecoes.ts";
+import { BatalhaEncerradaError } from "../excecoes.ts";
 
 export class Batalha{
     private _jogador1: Personagem;
@@ -52,6 +53,11 @@ export class Batalha{
 
 
     public batalhar(): void{
+        if(this._estado === "encerrada"){
+            throw new BatalhaEncerradaError("batalha encerrada!");
+        }
+
+
         while(this._jogador1.estaVivo() && this._jogador2.estaVivo()){
             if(this._turnoAtual === this._jogador1){
                 this._jogador1.atacar(this._jogador2);
