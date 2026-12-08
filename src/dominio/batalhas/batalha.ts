@@ -51,6 +51,38 @@ export class Batalha{
         return this._vencedor;
     }
 
+    
+    public atacar(): void{
+        if(this._estado === "encerrada"){
+            throw new BatalhaEncerradaError("batalha encerrada!");
+        }
+
+
+        if(this._turnoAtual === this._jogador1){
+            this._jogador2.receberDano(this._jogador1.calcularDano(this._jogador2))
+
+            if(!this._jogador2.estaVivo()){
+                this._vencedor = this._jogador1;
+                this._estado = "encerrada";
+                return;
+            }
+            
+            this._turnoAtual = this._jogador2;
+        }
+
+        else if(this._turnoAtual === this._jogador2){
+            this._jogador1.receberDano(this._jogador2.calcularDano(this._jogador1));
+
+            if(!this._jogador1.estaVivo()){
+                this._vencedor = this._jogador2;
+                this._estado = "encerrada";
+                return;
+            }
+
+            this._turnoAtual = this._jogador1;
+        }
+    }
+
 
     public batalhar(): void{
         if(this._estado === "encerrada"){
@@ -59,29 +91,7 @@ export class Batalha{
 
 
         while(this._jogador1.estaVivo() && this._jogador2.estaVivo()){
-            if(this._turnoAtual === this._jogador1){
-                this._jogador1.atacar(this._jogador2);
-
-                if(!this._jogador2.estaVivo()){
-                    this._vencedor = this._jogador1;
-                    this._estado = "encerrada";
-                    return;
-                }
-                this._turnoAtual = this._jogador2;
-            }
-
-
-            else if(this._turnoAtual === this._jogador2){
-                this._jogador2.atacar(this._jogador1);
-
-                if(!this._jogador1.estaVivo()){
-                    this._vencedor = this._jogador2;
-                    this._estado = "encerrada";
-                    return;
-                }
-
-                this._turnoAtual = this._jogador1;
-            }
+            this.atacar();
         }
     }
 }

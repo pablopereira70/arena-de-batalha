@@ -84,13 +84,6 @@ export abstract class Personagem{
             this._vida = 0;
         }
     }
-
-
-    public atacar(alvo:Personagem): void{
-        if(this.estaVivo()){
-            alvo.receberDano(this.calcularDano(alvo))
-        }
-    }
     
 
     abstract calcularDano(alvo:Personagem):number
