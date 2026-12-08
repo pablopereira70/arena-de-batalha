@@ -62,9 +62,9 @@ Backlog incremental do projeto. Cada linha é uma funcionalidade verificável, c
 | I1.6 | `Batalha` 1x1 com turno alternado | `MEC` | Estado em andamento/encerrada; turno atual e vencedor expostos | `[~]` |
 | I1.7 | `atacar()` aplicando dano e encerrando a batalha | `MEC` | Vida do alvo reduzida; vida zero encerra e define vencedor | `[ ]` |
 | I1.8 | `BatalhaEncerradaError` | `QUAL` | Agir depois do fim lança exceção com `name` definido | `[ ]` |
-| I1.9 | Tela de setup (nome + classe) | `UI` | Cria personagens válidos; erro de validação aparece na tela | `[ ]` |
-| I1.10 | Arena: barras de vida, log `aria-live`, botão atacar | `UI` | Estado da batalha visível e atualizado a cada turno | `[ ]` |
-| I1.11 | Exibir exceções na interface | `UI` | `try/catch` mostra a mensagem no log sem quebrar a tela | `[ ]` |
+| I1.9 | Tela de setup (nome + classe) | `UI` | Cria personagens válidos; erro de validação aparece na tela | `[~]` |
+| I1.10 | Arena: barras de vida, log `aria-live`, botão atacar | `UI` | Estado da batalha visível e atualizado a cada turno | `[~]` |
+| I1.11 | Exibir exceções na interface | `UI` | `try/catch` mostra a mensagem no log sem quebrar a tela | `[~]` |
 | I1.12 | Testes de personagem e de batalha | `QUAL` | `npm run test` verde e determinístico (dado injetado) | `[ ]` |
 
 ## I2 — Polimorfismo

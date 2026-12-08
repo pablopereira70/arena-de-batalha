@@ -1,98 +1,79 @@
-function mostrarTelaJogador1(raiz: HTMLElement): void {
+import {Jogo} from "../dominio/jogo"
+
+let jogo : Jogo;
+
+function mostrarModosDeJogo(raiz: HTMLElement): void{
   raiz.innerHTML = `
-    <section id="tela-j1" class="tela-j">
-      <h2>Jogador 1</h2>
+  <section id="modos" class="tela-jogador">
+    <button id="btn-sobrevivencia"> Sobrevivência</button>
+    <button id="btn-duelo"> Duelo 1x1</button>
+    <button id="btn-equipe"> Equipes 2x2</button>
+  </section>
+  `
+
+  const btnSobrevivencia = raiz.querySelector('#btn-sobrevivencia') as HTMLButtonElement;
+  const btnDuelo = raiz.querySelector('#btn-duelo') as HTMLButtonElement;
+  const btnEquipe= raiz.querySelector('#btn-equipe') as HTMLButtonElement;
+
+  btnSobrevivencia?.addEventListener('click', () => {
+    jogo = new Jogo("Sobrevivência", 1);
+    mostrarTelaJogador(raiz);
+  });
+
+  btnDuelo?.addEventListener('click', () => {
+    jogo = new Jogo("Duelo", 2);
+    mostrarTelaJogador(raiz);
+  });
+
+  btnEquipe?.addEventListener('click', () => {
+    jogo = new Jogo("Equipe", 4);
+    mostrarTelaJogador(raiz);
+  });
+}
+
+function mostrarTelaJogador(raiz: HTMLElement): void {
+  raiz.innerHTML = `
+    <section id="tela" class="tela-jogador">
+      <h2>Jogador ${jogo.personagens.length + 1}</h2>
       <label>Nome:
-        <input id="nome-j1" type="text" placeholder="Digite o nome" />
+        <input id="nome" type="text" placeholder="Digite o nome" />
       </label>
       <label>Classe:
-        <select id="classe-j1">
-          <option value="guerreiro">Guerreiro</option>
-          <option value="mago">Mago</option>
+        <select id="classe">
+          <option value="Guerreiro">Guerreiro</option>
+          <option value="Mago">Mago</option>
         </select>
       </label>
-      <button id="btn-proximo-j1">Próximo</button>
-      <p id="erro-j1" class="erro escondido"></p>
+      <button id="btn-proximo">Próximo</button>
+      <p id="erro" class="erro escondido"></p>
     </section>
   `
 
-  const btnProximo = raiz.querySelector('#btn-proximo-j1') as HTMLButtonElement
-  const erroEl = raiz.querySelector('#erro-j1') as HTMLParagraphElement
+  const btnProximo = raiz.querySelector('#btn-proximo') as HTMLButtonElement
+  const erroEl = raiz.querySelector('#erro') as HTMLParagraphElement
 
   btnProximo?.addEventListener('click', () => {
     erroEl.classList.add('escondido')
     erroEl.textContent = ''
 
-    const nome = (raiz.querySelector('#nome-j1') as HTMLInputElement).value.trim()
-    const classe = (raiz.querySelector('#classe-j1') as HTMLSelectElement).value
+    const nome = (raiz.querySelector('#nome') as HTMLInputElement).value.trim()
+    const classe = (raiz.querySelector('#classe') as HTMLSelectElement).value
 
     try {
-      // TODO: INSTANCIAR JOGADOR 1 (quando Guerreiro/Mago existirem)
-      // const jogador1 = criarPersonagem(nome, classe)
-      // window.__jogador1 = jogador1
-
-      mostrarTelaJogador2(raiz)
-    } catch (e: unknown) {
-      // TODO: ISTO VAI EXIBIR A EXCEÇÃO NA TELA (I1.11)
-      const erro = e as Error
-      erroEl.textContent = `${erro.name}: ${erro.message}`
-      erroEl.classList.remove('escondido')
-    }
-  })
-}
-
-function mostrarTelaJogador2(raiz: HTMLElement): void {
-  raiz.innerHTML = `
-    <section id="tela-j2" class="tela-j">
-      <h2>Jogador 2</h2>
-      <label>Nome:
-        <input id="nome-j2" type="text" placeholder="Digite o nome" />
-      </label>
-      <label>Classe:
-        <select id="classe-j2">
-          <option value="guerreiro">Guerreiro</option>
-          <option value="mago">Mago</option>
-        </select>
-      </label>
-      <button id="btn-iniciar-batalha">Iniciar Batalha</button>
-      <button id="btn-voltar-j1">Voltar</button>
-      <p id="erro-j2" class="erro escondido"></p>
-    </section>
-  `
-
-  const btnIniciar = raiz.querySelector('#btn-iniciar-batalha') as HTMLButtonElement
-  const btnVoltar = raiz.querySelector('#btn-voltar-j1') as HTMLButtonElement
-  const erroEl = raiz.querySelector('#erro-j2') as HTMLParagraphElement
-
-  btnVoltar?.addEventListener('click', () => {
-    mostrarTelaJogador1(raiz)
-  })
-
-  btnIniciar?.addEventListener('click', () => {
-    erroEl.classList.add('escondido')
-    erroEl.textContent = ''
-
-    const nome = (raiz.querySelector('#nome-j2') as HTMLInputElement).value.trim()
-    const classe = (raiz.querySelector('#classe-j2') as HTMLSelectElement).value
-
-    try {
-      // TODO: INSTANCIAR JOGADOR 2 + CRIAR BATALHA (espera I1.6/I1.7)
-      // const jogador2 = criarPersonagem(nome, classe)
-      // const batalha = new Batalha(window.__jogador1, jogador2)
-
-      // TODO: MOSTRAR A ARENA (espera I1.10)
-      // mostrarArena(raiz, batalha)
+      jogo.criarPersonagem(nome, classe);
+      if(jogo.personagens.length < jogo.qtdeJogadores) mostrarTelaJogador(raiz);
+      else mostrarTelaBatalha(raiz);
     } catch (e: unknown) {
       const erro = e as Error
-      erroEl.textContent = `${erro.name}: ${erro.message}`
-      erroEl.classList.remove('escondido')
+      erroEl.textContent = `${erro.name}: ${erro.message}`;
+      erroEl.classList.remove('escondido');
     }
-  })
+  });
 }
 
-// function MostrarTelaBatalha(raiz: HTMLElement, batalha: Batalha){
-//     ...
-// }
+function mostrarTelaBatalha(raiz: HTMLElement){
+  raiz.innerHTML = ``;
+}
 
 export function iniciarApp(raiz: HTMLElement): void {
   raiz.innerHTML = `
@@ -100,11 +81,11 @@ export function iniciarApp(raiz: HTMLElement): void {
       <h1>Arena de Batalha</h1>
       <button id="btn-jogar">Jogar</button>
     </section>
-  `
+  `;
 
-  const btnJogar = raiz.querySelector('#btn-jogar') as HTMLButtonElement
+  const btnJogar = raiz.querySelector('#btn-jogar') as HTMLButtonElement;
 
   btnJogar?.addEventListener('click', () => {
-    mostrarTelaJogador1(raiz)
-  })
+    mostrarModosDeJogo(raiz);
+  });
 }
