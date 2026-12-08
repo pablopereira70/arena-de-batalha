@@ -2,13 +2,20 @@ import { Personagem } from "./personagens/personagem";
 import { Guerreiro } from "./personagens/guerreiro";
 
 
-class Jogo{
+export class Jogo{
     private _personagens: Personagem[];
     private _modoDeJogo: string;
+    private _qtdeJogadores: number;
 
-    constructor(modoDeJogo: string){
+    constructor(modoDeJogo: string, qtdeMaxima: number){
         this._personagens = [];
         this._modoDeJogo = modoDeJogo;
+        this._qtdeJogadores = qtdeMaxima;
+    }
+
+
+    get qtdeJogadores(){
+        return this._qtdeJogadores;
     }
 
     get modoDeJogo(){
