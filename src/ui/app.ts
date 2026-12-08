@@ -4,7 +4,8 @@ import type { Personagem } from "../dominio/personagens/personagem";
 import { Guerreiro } from "../dominio/personagens/guerreiro";
 import { Mago, custo_mana } from "../dominio/personagens/mago";
 import { Arqueiro } from "../dominio/personagens/arqueiro";
-import { Vampiro } from "../dominio/personagens/vampiro.ts";
+import { Vampiro, recuperacao_vida_vampiro } from "../dominio/personagens/vampiro";
+import { Barbaro } from "../dominio/personagens/barbaro";
 
 let jogo : Jogo;
 
@@ -50,6 +51,7 @@ function mostrarTelaJogador(raiz: HTMLElement): void {
           <option value="Mago">Mago</option>
           <option value="Arqueiro">Arqueiro</option>
           <option value="Vampiro">Vampiro</option>
+          <option value="Barbaro">Bárbaro</option>
         </select>
       </label>
       <button id="btn-proximo">Próximo</button>
@@ -112,8 +114,9 @@ function escapar(texto: string): string {
 function classeDoPersonagem(personagem: Personagem): string {
   if (personagem instanceof Mago) return "mago";
   if (personagem instanceof Arqueiro) return "arqueiro";
-  if (personagem instanceof Guerreiro) return "guerreiro";
   if (personagem instanceof Vampiro) return "vampiro";
+  if (personagem instanceof Barbaro) return "barbaro";
+  if (personagem instanceof Guerreiro) return "guerreiro";
   return "guerreiro";
 }
 
@@ -121,6 +124,7 @@ function nomeDaClasse(personagem: Personagem): string {
   if (personagem instanceof Mago) return "Mago";
   if (personagem instanceof Arqueiro) return "Arqueiro";
   if (personagem instanceof Vampiro) return "Vampiro";
+  if (personagem instanceof Barbaro) return "Barbaro";
   return "Guerreiro";
 }
 
@@ -298,12 +302,24 @@ function mostrarTelaArena(raiz: HTMLElement, batalha: Batalha, modo: "manual" | 
       botaoMana.addEventListener("click", () => recuperarManaManualmente(atacante));
       acoes.appendChild(botaoMana);
     }
+
+    // Botão extra só quando o personagem do turno for um Vampiro.
+    if (atacante instanceof Vampiro) {
+      const botaoVida = document.createElement("button");
+      botaoVida.textContent = `Recuperar Vida (+${recuperacao_vida_vampiro})`;
+      botaoVida.disabled =
+        ocupado ||
+        modo === "automatico" ||
+        batalha.estado === "encerrada" ||
+        atacante.vida >= atacante.vidaMaxima;
+      botaoVida.addEventListener("click", () => recuperarVidaManualmente(atacante));
+      acoes.appendChild(botaoVida);
+    }
   }
 
   function mostrarResultadoSeEncerrou(): void {
     if (batalha.estado !== "encerrada") return;
     if (batalha.vencedor) adicionarMensagem(`${batalha.vencedor.nome} venceu!`);
-    
     window.setTimeout(() => mostrarTelaResultado(raiz, batalha), 700);
   }
 
@@ -326,6 +342,11 @@ function mostrarTelaArena(raiz: HTMLElement, batalha: Batalha, modo: "manual" | 
 
     const vidaAntes = new Map<Personagem, number>();
     for (const p of todosAntes) vidaAntes.set(p, p.vida);
+
+    const bonusAntes = new Map<Barbaro, number>();
+    for (const p of todosAntes) {
+      if (p instanceof Barbaro) bonusAntes.set(p, p.bonusAtaque);
+    }
 
     try {
       batalha.atacar();
@@ -353,12 +374,20 @@ function mostrarTelaArena(raiz: HTMLElement, batalha: Batalha, modo: "manual" | 
 
       const atingido = todosAntes[alvo.indice];
       const critico = atacante instanceof Arqueiro && atacante.ultimoAtaqueCritico;
-      if (atingido) adicionarMensagem(`${atacante.nome} causou ${alvo.perda} de dano em ${atingido.nome}${critico ? " (crítico!)" : ""}.`);
+      if (atingido) {
+        adicionarMensagem(`${atacante.nome} causou ${alvo.perda} de dano em ${atingido.nome}${critico ? " (crítico!)" : ""}.`);
 
-      if (atacante instanceof Vampiro) {
-      const curaReal = atacante.vida - (vidaAntes.get(atacante) ?? atacante.vida);
-      if (curaReal > 0) adicionarMensagem(`${atacante.nome} recuperou ${curaReal} de vida ao drenar ${atingido.nome}.`);
+        if (atacante instanceof Vampiro) {
+          const curaReal = atacante.vida - (vidaAntes.get(atacante) ?? atacante.vida);
+          if (curaReal > 0) adicionarMensagem(`${atacante.nome} recuperou ${curaReal} de vida ao drenar ${atingido.nome}.`);
+        }
+      }
     }
+
+    for (const [barbaro, bonus] of bonusAntes) {
+      if (barbaro.bonusAtaque > bonus) {
+        adicionarMensagem(`${barbaro.nome} está com +${barbaro.bonusAtaque} de ataque.`);
+      }
     }
 
     window.setTimeout(() => {
@@ -388,6 +417,32 @@ function mostrarTelaArena(raiz: HTMLElement, batalha: Batalha, modo: "manual" | 
     const manaAntes = atacante.mana;
     atacante.recuperarMana();
     adicionarMensagem(`${atacante.nome} recuperou ${atacante.mana - manaAntes} de mana.`);
+
+    try {
+      batalha.passarTurno();
+    } catch (e: unknown) {
+      ocupado = false;
+      atualizar();
+      mostrarErro(e);
+      return;
+    }
+
+    window.setTimeout(() => {
+      ocupado = false;
+      montar();
+    }, 320);
+  }
+
+  function recuperarVidaManualmente(atacante: Vampiro): void {
+    if (ocupado || batalha.estado === "encerrada") return;
+    if (atacante.vida >= atacante.vidaMaxima) return;
+
+    limparErro();
+    ocupado = true;
+
+    const vidaAntes = atacante.vida;
+    atacante.recuperarVida(recuperacao_vida_vampiro);
+    adicionarMensagem(`${atacante.nome} recuperou ${atacante.vida - vidaAntes} de vida.`);
 
     try {
       batalha.passarTurno();
