@@ -2,7 +2,10 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { Personagem } from "../src/dominio/personagens/personagem.ts";
 import { Batalha } from "../src/dominio/batalhas/batalha.ts";
-import { BatalhaEncerradaError } from "../src/dominio/excecoes.ts";
+import {
+    BatalhaEncerradaError,
+    BatalhaSemVencedorError,
+} from "../src/dominio/excecoes.ts";
 
 class PersonagemTeste extends Personagem {
     private _dano: number;
@@ -17,9 +20,7 @@ class PersonagemTeste extends Personagem {
     }
 }
 
-
 describe("Testes do método batalhar", () => {
-
     it("deve inicializar os atributos corretamente", () => {
         const jogador1 = new PersonagemTeste("Carlos", 100, 10);
         const jogador2 = new PersonagemTeste("João", 100, 10);
@@ -70,18 +71,62 @@ describe("Testes do método batalhar", () => {
         assert.strictEqual(batalha.turnoAtual, jogador1);
     });
 
-
     it("deve lançar erro ao tentar executar uma batalha encerrada", () => {
-    const jogador1 = new PersonagemTeste("Carlos", 10, 10);
-    const jogador2 = new PersonagemTeste("João", 10, 5);
+        const jogador1 = new PersonagemTeste("Carlos", 10, 10);
+        const jogador2 = new PersonagemTeste("João", 10, 5);
 
-    const batalha = new Batalha(jogador1, jogador2);
+        const batalha = new Batalha(jogador1, jogador2);
 
-    batalha.batalhar();
+        batalha.batalhar();
 
-    assert.throws(
-        () => batalha.batalhar(),
-        BatalhaEncerradaError
-    );
+        assert.throws(
+            () => batalha.batalhar(),
+            BatalhaEncerradaError,
+        );
+    });
 });
+
+describe("Testes do método atacar", () => {
+    it("alterna o turno e aplica o dano", () => {
+        const jogador1 = new PersonagemTeste("Carlos", 30, 10);
+        const jogador2 = new PersonagemTeste("João", 30, 10);
+
+        const batalha = new Batalha(jogador1, jogador2);
+
+        batalha.atacar();
+
+        assert.strictEqual(batalha.turnoAtual, jogador2);
+        assert.strictEqual(jogador2.vida, 20);
+
+        batalha.atacar();
+
+        assert.strictEqual(batalha.turnoAtual, jogador1);
+        assert.strictEqual(jogador1.vida, 20);
+    });
+
+    it("lança erro ao atacar uma batalha encerrada", () => {
+        const jogador1 = new PersonagemTeste("Carlos", 10, 10);
+        const jogador2 = new PersonagemTeste("João", 10, 5);
+
+        const batalha = new Batalha(jogador1, jogador2);
+
+        batalha.batalhar();
+
+        assert.strictEqual(batalha.estado, "encerrada");
+        assert.throws(() => batalha.atacar(), BatalhaEncerradaError);
+    });
+});
+
+describe("Testes de batalha sem vencedor", () => {
+    it("lança BatalhaSemVencedorError quando ninguém causa dano", () => {
+        const jogador1 = new PersonagemTeste("Carlos", 10, 0);
+        const jogador2 = new PersonagemTeste("João", 10, 0);
+
+        const batalha = new Batalha(jogador1, jogador2);
+
+        assert.throws(
+            () => batalha.batalhar(),
+            BatalhaSemVencedorError,
+        );
+    });
 });
