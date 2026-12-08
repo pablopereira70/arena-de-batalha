@@ -2,6 +2,7 @@ import { AtributoInvalidoError } from "../excecoes.ts";
 import { Personagem, type GeradorAleatorio } from "./personagem.ts";
 
 export const proporcao_cura_vampiro = 0.3;
+export const recuperacao_vida_vampiro = 20;
 
 export class Vampiro extends Personagem {
     private readonly _proporcaoCura: number;
@@ -36,9 +37,6 @@ export class Vampiro extends Personagem {
 
 
     public override recuperarVida(valorCura: number): void{
-        if(!(this instanceof Vampiro)){
-            return;
-        }
         super.recuperarVida(valorCura);
     }
 
@@ -52,7 +50,7 @@ export class Vampiro extends Personagem {
         super.atacar(alvo);
 
         
-        const danoCausado = Math.max(0, vidaAlvoAntes - alvo.vida);
+        const danoCausado = vidaAlvoAntes - alvo.vida;
         this._ultimaCura = Math.round(danoCausado * this._proporcaoCura);
         this.recuperarVida(this._ultimaCura);
     }
