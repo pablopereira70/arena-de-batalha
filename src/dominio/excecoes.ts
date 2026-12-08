@@ -13,9 +13,18 @@ export class AtributoInvalidoError extends Error{
     }
 }
 
+
 export class ParticipanteInvalidoError extends Error{
     constructor(message: string){
         super(message);
         this.name = "ParticipanteInvalidoError";
+    }
+}
+
+
+export class BatalhaEncerradaError extends Error{
+    constructor(message: string){
+        super(message);
+        this.name = "BatalhaEncerradaError";
     }
 }
