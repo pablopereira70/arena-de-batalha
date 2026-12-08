@@ -2,10 +2,12 @@ import { Personagem } from "./personagens/personagem.ts";
 import { Guerreiro } from "./personagens/guerreiro.ts";
 import { Mago } from "./personagens/mago.ts";
 import { Arqueiro } from "./personagens/arqueiro.ts";
+import {Vampiro} from "./personagens/vampiro.ts";
 import { Batalha } from "./batalhas/batalha.ts";
 import { BatalhaEquipe } from "./batalhas/batalhaEquipe.ts";
 import { BatalhaSolo } from "./batalhas/batalhaSolo.ts";
 import { AcaoInvalidaError } from "./excecoes.ts";
+
 
 
 export class Jogo{
@@ -57,6 +59,13 @@ export class Jogo{
 
         if(classe === "Arqueiro"){
             const novoPersonagem: Arqueiro = new Arqueiro(nome, 85, 30, 4);
+            this._personagens.push(novoPersonagem);
+            return;
+        }
+
+
+        if(classe === "Vampiro"){
+            const novoPersonagem: Vampiro = new Vampiro(nome, 95, 25, 3);
             this._personagens.push(novoPersonagem);
             return;
         }

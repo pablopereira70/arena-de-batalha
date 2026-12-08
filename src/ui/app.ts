@@ -4,6 +4,7 @@ import type { Personagem } from "../dominio/personagens/personagem";
 import { Guerreiro } from "../dominio/personagens/guerreiro";
 import { Mago, custo_mana } from "../dominio/personagens/mago";
 import { Arqueiro } from "../dominio/personagens/arqueiro";
+import { Vampiro } from "../dominio/personagens/vampiro.ts";
 
 let jogo : Jogo;
 
@@ -48,6 +49,7 @@ function mostrarTelaJogador(raiz: HTMLElement): void {
           <option value="Guerreiro">Guerreiro</option>
           <option value="Mago">Mago</option>
           <option value="Arqueiro">Arqueiro</option>
+          <option value="Vampiro">Vampiro</option>
         </select>
       </label>
       <button id="btn-proximo">Próximo</button>
@@ -111,12 +113,14 @@ function classeDoPersonagem(personagem: Personagem): string {
   if (personagem instanceof Mago) return "mago";
   if (personagem instanceof Arqueiro) return "arqueiro";
   if (personagem instanceof Guerreiro) return "guerreiro";
+  if (personagem instanceof Vampiro) return "vampiro";
   return "guerreiro";
 }
 
 function nomeDaClasse(personagem: Personagem): string {
   if (personagem instanceof Mago) return "Mago";
   if (personagem instanceof Arqueiro) return "Arqueiro";
+  if (personagem instanceof Vampiro) return "Vampiro";
   return "Guerreiro";
 }
 
@@ -299,6 +303,7 @@ function mostrarTelaArena(raiz: HTMLElement, batalha: Batalha, modo: "manual" | 
   function mostrarResultadoSeEncerrou(): void {
     if (batalha.estado !== "encerrada") return;
     if (batalha.vencedor) adicionarMensagem(`${batalha.vencedor.nome} venceu!`);
+    
     window.setTimeout(() => mostrarTelaResultado(raiz, batalha), 700);
   }
 
@@ -349,6 +354,11 @@ function mostrarTelaArena(raiz: HTMLElement, batalha: Batalha, modo: "manual" | 
       const atingido = todosAntes[alvo.indice];
       const critico = atacante instanceof Arqueiro && atacante.ultimoAtaqueCritico;
       if (atingido) adicionarMensagem(`${atacante.nome} causou ${alvo.perda} de dano em ${atingido.nome}${critico ? " (crítico!)" : ""}.`);
+
+      if (atacante instanceof Vampiro) {
+      const curaReal = atacante.vida - (vidaAntes.get(atacante) ?? atacante.vida);
+      if (curaReal > 0) adicionarMensagem(`${atacante.nome} recuperou ${curaReal} de vida ao drenar ${atingido.nome}.`);
+    }
     }
 
     window.setTimeout(() => {
