@@ -6,6 +6,7 @@ import { Guerreiro } from "../src/dominio/personagens/guerreiro.ts";
 import { Mago } from "../src/dominio/personagens/mago.ts";
 import { Arqueiro } from "../src/dominio/personagens/arqueiro.ts";
 import { Vampiro } from "../src/dominio/personagens/vampiro.ts";
+import { Barbaro } from "../src/dominio/personagens/barbaro.ts";
 import { AcaoInvalidaError } from "../src/dominio/excecoes.ts";
 
 describe("Jogo (I2.5)", () => {
@@ -112,5 +113,17 @@ describe("Jogo (I2.5)", () => {
         assert.strictEqual(vampiro.vidaMaxima, 95);
         assert.strictEqual(vampiro.ataque, 25);
         assert.strictEqual(vampiro.defesa, 3);
+    });
+
+    it("cria Barbaro com os atributos base (I2.20)", () => {
+        const jogo = new Jogo("Duelo", 2);
+
+        jogo.criarPersonagem("Conan", "Barbaro");
+
+        const barbaro = jogo.personagens[0];
+        assert.ok(barbaro instanceof Barbaro);
+        assert.strictEqual(barbaro.vidaMaxima, 110);
+        assert.strictEqual(barbaro.ataque, 22);
+        assert.strictEqual(barbaro.defesa, 4);
     });
 });

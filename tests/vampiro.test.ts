@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { Vampiro, proporcao_cura_vampiro } from "../src/dominio/personagens/vampiro.ts";
+import { Vampiro, proporcao_cura_vampiro, recuperacao_vida_vampiro } from "../src/dominio/personagens/vampiro.ts";
 import { Guerreiro } from "../src/dominio/personagens/guerreiro.ts";
 import { AtributoInvalidoError } from "../src/dominio/excecoes.ts";
 
@@ -82,7 +82,7 @@ describe("Vampiro (I2.18)", () => {
         const vampiro = new Vampiro("Drácula", 95, 25, 3);
 
         vampiro.receberDano(50);      // 95 - (50 - 3) = 48
-        vampiro.recuperarVida(20);
+        vampiro.recuperarVida(recuperacao_vida_vampiro);
         assert.strictEqual(vampiro.vida, 68);
 
         vampiro.recuperarVida(1000);  // respeita o teto
