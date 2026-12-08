@@ -42,113 +42,132 @@ body {
 }
 
 /* Título grande sobre o vídeo */
+
+/* Título */
 #app h1 {
   font-size: clamp(2.5rem, 8vw, 10rem);
   font-weight: 900;
   letter-spacing: 3px;
-  text-shadow: 0 4px 12px rgba(0,0,0,0.8);
+  color: #fff;
+  text-shadow:
+    0 4px 5px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(0, 40, 90, 0.4);
   margin: 0;
-  transform: translateY(-110px)
+  transform: translateY(-110px);
 }
 
-.tela-j {
+/* Painéis dos jogadores e seleção de modo */
+.tela-jogador {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 20px;
   width: 100%;
-  background: linear-gradient(135deg, rgba(233,69,96,0.85), rgba(160,30,50,0.85));
+  max-width: 400px;
+
+  background: rgba(12, 38, 70, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 16px;
   padding: 24px 20px;
-  border: 1px solid rgba(255,255,255,0.25);
-  box-shadow: 0 10px 30px rgba(233,69,96,0.35);
-  max-width: 400px; 
+
+  box-shadow:
+    0 10px 35px rgba(0, 20, 50, 0.35),
+    inset 0 1px rgba(255, 255, 255, 0.15);
 }
 
 /* Botão Jogar */
 #btn-jogar {
   width: 30%;
   padding: 18px;
-  border: none;
-  border-radius: 12px;
-  background: #b22222;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 10px;
+
+  background: linear-gradient(135deg, #2389cc, #12528c);
   color: #fff;
+
   font-size: 1.25rem;
   font-weight: 800;
   cursor: pointer;
+
   transform: translateY(-80px);
-  transition: transform 0.1s, box-shadow 0.2s, background 0.2s;
+  transition: all 0.2s ease;
 }
 
 #btn-jogar:hover {
-  background: #fff;
-  color: #b22222;
-  box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+  background: linear-gradient(135deg, #55b8ed, #2389cc);
+  box-shadow: 0 6px 20px rgba(0, 50, 100, 0.4);
+  transform: translateY(-83px);
 }
 
 #btn-jogar:active {
   transform: translateY(-76px);
 }
 
-/* Formulário (telas J1/J2) */
+/* Labels */
 label {
   display: block;
   font-size: 0.95rem;
   margin-bottom: 6px;
-  color: #c0c0c0;
+  color: #dceeff;
   text-align: left;
   width: 100%;
 }
 
+/* Campos */
 input[type="text"],
 select {
   width: 100%;
   padding: 10px 12px;
+
   border: 1px solid rgba(255,255,255,0.3);
-  border-radius: 6px;
-  background: rgba(0,0,0,0.4);
-  color: #e0e0e0;
+  border-radius: 7px;
+
+  background: rgba(4, 19, 38, 0.65);
+  color: #fff;
+
   font-size: 1rem;
   outline: none;
-  transition: border-color 0.2s;
+  transition: all 0.2s;
 }
 
 input[type="text"]:focus,
 select:focus {
-  border-color: #e94560;
+  border-color: #55b8ed;
+  box-shadow: 0 0 0 3px rgba(85,184,237,0.2);
 }
 
 select {
   cursor: pointer;
 }
 
-.tela-j button {
-  background: transparent;
-  border-radius: 12px;
-  border: 2px solid #fff;
+/* Botões dos painéis */
+.tela-jogador button {
+  background: rgba(35, 137, 204, 0.25);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.7);
   color: #fff;
   padding: 12px 24px;
   cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.tela-j button:hover{
+.tela-jogador button:hover {
   background: #fff;
-  color: #b22222;
-  box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+  color: #174d7a;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.25);
 }
 
-.tela-j button:active {
-    transform: translateY(-2px);
+.tela-jogador button:active {
+  transform: translateY(-2px);
 }
 
-/* Mensagem de erro */
+/* Erros */
 .erro {
-  color: #ff6b6b;
+  color: #ffaaaa;
   font-size: 0.9rem;
   text-align: center;
   margin-top: 4px;
-}
-
-.escondido {
-  display: none;
 }
