@@ -4,7 +4,7 @@
 
 - Disciplina: Programação Orientada a Objetos (IFPI, ADS)
 - Professor: Ely
-- Equipe: 3 pessoas (Pablo, Pedro Eugênio e Bruno)
+- Equipe: 3 pessoas (Pablo, Pedro Eugênio e Eduardo)
 - Prazo: 2 semanas
 
 ## Descrição
@@ -23,9 +23,17 @@ Jogo de batalha com interface web em TypeScript + HTML + CSS. Desenvolvido com V
 Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/backlog.md`](docs/backlog.md)):
 
 - Criação de personagens com validação de nome e atributos
-- `Personagem` como classe abstrata, com as subclasses `Guerreiro` e `Mago`
-- Batalha 1x1 com turnos alternados e detecção de vencedor
-- Polimorfismo no cálculo de dano: ataque físico do Guerreiro e magia do Mago com custo de mana
+- `Personagem` como classe abstrata, com as subclasses `Guerreiro`, `Mago`, `Arqueiro`, `Vampiro` e `Barbaro`
+- Habilidades próprias por classe, com polimorfismo em `calcularDano()` e `receberDano()`:
+  - **Guerreiro:** dano físico e defesa reforçada (defesa + bônus de defesa)
+  - **Mago:** magia com custo de 10 de mana, bônus de dano no ataque e ação de recuperar mana
+  - **Arqueiro:** 20% de chance de acerto crítico, causando dano igual à vida atual do alvo (a defesa do alvo ainda reduz)
+  - **Vampiro:** dreno de 30% do dano líquido causado e ação de cura de 20 pontos, que consome o turno
+  - **Bárbaro:** ganha de +1 a +3 de ataque ao receber dano, acumulando até +20
+- Três modos de jogo: `Solo`, `Duelo` 1x1 e `Equipe` 2x2
+- No modo `Solo`, o oponente é gerado com classe e nome aleatórios e fica mais forte a cada vitória (+30 de vida e +3 de ataque; a mana do Mago e o bônus de defesa do Guerreiro também escalam)
+- Batalha com turnos alternados, ações de ataque e habilidade, e detecção de vencedor
+- Modo de batalha automática, além do controle manual
 - Exceções de domínio exibidas na interface, sem quebrar a tela
 - Testes automatizados com aleatoriedade injetada
 
@@ -103,6 +111,6 @@ Testes são scripts TypeScript executados pelo Node.js.
 
 ## Publicação
 
-Aplicação: acesse clicando [aqui](https://pablopereira70.github.io/arena-de-batalha/)
+**Aplicação:** acesse clicando [aqui](https://pablopereira70.github.io/arena-de-batalha/)
 
 Deploy automático via GitHub Actions a cada push na `main` (`.github/workflows/deploy.yml`)
