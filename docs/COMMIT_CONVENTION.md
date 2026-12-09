@@ -5,7 +5,7 @@
 O time adota uma adaptação do [Conventional Commits](https://www.conventionalcommits.org/) para manter o histórico legível e rastreável. Cada commit aponta para **um tipo** e **uma tag** dos quatro temas do trabalho, o que permite:
 
 - ler o histórico e entender o que mudou sem abrir o código;
-- ligar cada commit a um item do [`docs/checklist.md`](./checklist.md);
+- ligar cada commit a um item do [`docs/backlog.md`](./backlog.md);
 - montar a tabela de contribuições e a cobertura dos temas na apresentação.
 
 ## 2. Formato
@@ -31,8 +31,8 @@ feat(mecânica): adiciona regras de combate
 - Máximo de **72 caracteres**.
 - Tudo em **minúsculas**, sem ponto final.
 - Verbo no **imperativo em português**: `adiciona`, `remove`, `corrige`, `refatora`, `extrai`, `move`, `renomeia`, `atualiza`, `documenta`, `implementa`, `ajusta`, `otimiza`, `substitui`, `reverte`.
-- **Exatamente uma tag** (a mesma regra de uma tag por tarefa no checklist).
-- ID do checklist no fim, quando existir: `(I1.7)`.
+- **Exatamente uma tag** (a mesma regra de uma tag por tarefa no backlog).
+- ID do backlog no fim, quando existir: `(I1.7)`.
 - Quebra de compatibilidade: `!` depois da tag e rodapé `BREAKING CHANGE:`.
 
 ## 4. Tipos
@@ -118,18 +118,18 @@ Antes de commitar:
 - [ ] Há **uma única** tag da seção 5
 - [ ] O verbo está no imperativo em português
 - [ ] A linha tem até 72 caracteres e não termina em ponto
-- [ ] O ID do checklist foi incluído, se houver
+- [ ] O ID do backlog foi incluído, se houver
 - [ ] `npm run test` e `npm run build` estão verdes
 
-## 10. Relação com o checklist
+## 10. Relação com o backlog
 
-**1 item do checklist ≈ 1 commit.** O ID no fim da descrição é opcional, mas recomendado: é o que permite montar a tabela de contribuições e provar a cobertura dos quatro temas sem reler o código.
+**1 item do backlog ≈ 1 commit.** O ID no fim da descrição é opcional, mas recomendado: é o que permite montar a tabela de contribuições e provar a cobertura dos quatro temas sem reler o código.
 
-| Commit | Tag do checklist |
+| Commit | Tag do backlog |
 | --- | --- |
 | `feat(arquitetura): ...` | `ARQ` |
 | `feat(mecânica): ...` | `MEC` |
 | `feat(interface): ...` | `UI` |
 | `test(qualidade): ...` | `QUAL` |
 
-> Acentos em `mecânica` e `descrição` exigem arquivos em UTF-8. Por isso o item `I0.1` do checklist (normalização) é pré-requisito deste documento.
+> Acentos em `mecânica` e `descrição` exigem arquivos em UTF-8. Por isso o item `I0.1` do backlog (normalização) é pré-requisito deste documento.

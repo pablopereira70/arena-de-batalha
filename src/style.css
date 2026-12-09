@@ -1,2 +1,452 @@
-/* Estilos para a Arena de Batalha */
-/* TODO: Definir estilos específicos do jogo */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* evita scroll com o vídeo */
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #fff;
+}
+
+/* Vídeo de fundo: cobre toda a tela, atrás de tudo */
+#video-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* Conteúdo da aplicação: fica sobreposto ao vídeo */
+#app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  text-align: center;
+}
+
+/* Título grande sobre o vídeo */
+
+/* Título */
+#app h1 {
+  font-size: clamp(2.5rem, 8vw, 10rem);
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow:
+    0 4px 5px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(0, 40, 90, 0.4);
+  margin: 0;
+  transform: translateY(-110px);
+}
+
+/* Painéis dos jogadores e seleção de modo */
+.tela-jogador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 400px;
+
+  background: rgba(12, 38, 70, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
+  padding: 24px 20px;
+
+  box-shadow:
+    0 10px 35px rgba(0, 20, 50, 0.35),
+    inset 0 1px rgba(255, 255, 255, 0.15);
+}
+
+/* Botão Jogar */
+#btn-jogar {
+  width: 30%;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 10px;
+
+  background: linear-gradient(135deg, #2389cc, #12528c);
+  color: #fff;
+
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+
+  transform: translateY(-80px);
+  transition: all 0.2s ease;
+}
+
+#btn-jogar:hover {
+  background: linear-gradient(135deg, #55b8ed, #2389cc);
+  box-shadow: 0 6px 20px rgba(0, 50, 100, 0.4);
+  transform: translateY(-83px);
+}
+
+#btn-jogar:active {
+  transform: translateY(-76px);
+}
+
+/* Labels */
+label {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  color: #dceeff;
+  text-align: left;
+  width: 100%;
+}
+
+/* Campos */
+input[type="text"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 7px;
+
+  background: rgba(4, 19, 38, 0.65);
+  color: #fff;
+
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: #55b8ed;
+  box-shadow: 0 0 0 3px rgba(85,184,237,0.2);
+}
+
+select {
+  cursor: pointer;
+}
+
+/* Botões dos painéis */
+.tela-jogador button {
+  background: rgba(35, 137, 204, 0.25);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.7);
+  color: #fff;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tela-jogador button:hover {
+  background: #fff;
+  color: #174d7a;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+.tela-jogador button:active {
+  transform: translateY(-2px);
+}
+
+/* Erros */
+.erro {
+  color: #ffaaaa;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.escondido{
+  display: none;
+}
+
+/* ===== Arena de batalha ===== */
+#arena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 780px;
+}
+
+.campo {
+  position: relative;
+  width: 100%;
+  height: 330px;
+}
+
+.lado {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 28px;
+}
+
+.lado-1 {
+  top: 0;
+}
+
+.lado-0 {
+  bottom: 0;
+}
+
+.lutador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  transform-origin: bottom center;
+}
+
+.lado-0 .lutador {
+  flex-direction: column-reverse;
+  transform-origin: top center;
+}
+
+.lutador.em-turno {
+  transform: scale(1.12);
+  z-index: 2;
+}
+
+.lutador.morto {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 140px;
+}
+
+.nome {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.barra {
+  width: 145px;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.preenchimento {
+  height: 100%;
+  width: 100%;
+  background: #4caf50;
+  transition: width 0.4s ease;
+}
+
+.lado-1 .preenchimento {
+  background: #f44336;
+}
+
+.vida {
+  font-size: 0.75rem;
+  color: #dceeff;
+}
+
+.boneco {
+  display: flex;
+  justify-content: center;
+}
+
+.sprite {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  background: transparent;
+  user-select: none;
+  pointer-events: none;
+}
+
+.turno {
+  font-size: 1rem;
+  color: #dceeff;
+}
+
+.turno strong {
+  color: #fff;
+}
+
+.log {
+  width: 100%;
+  max-width: 560px;
+  height: 86px;
+  overflow-y: auto;
+  background: rgba(12, 38, 70, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.log p {
+  margin: 0 0 4px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.acoes button {
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(35, 137, 204, 0.35);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.acoes button:hover:not(:disabled) {
+  background: #fff;
+  color: #174d7a;
+}
+
+.acoes button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ===== Tela de resultado ===== */
+#tela-resultado {
+  max-width: 720px;
+  gap: 16px;
+}
+
+.resultado-vencedor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.resultado-vencedor img {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 22px rgba(255, 215, 94, 0.45));
+}
+
+.resultado-vencedor h2 {
+  font-size: 1.7rem;
+  color: #ffd75e;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.resultado-subtitulo {
+  color: #dceeff;
+  font-size: 0.95rem;
+}
+
+.resultado-times {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.resultado-time {
+  flex: 1 1 240px;
+  max-width: 320px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.resultado-time.vencedor {
+  border-color: rgba(255, 215, 94, 0.7);
+  box-shadow: 0 0 20px rgba(255, 215, 94, 0.18);
+}
+
+.resultado-time h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: #dceeff;
+}
+
+.resultado-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resultado-lutador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.resultado-lutador.morto {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.resultado-lutador img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.resultado-lutador .dados {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resultado-lutador .linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #dceeff;
+}
+
+.resultado-lutador .barra {
+  width: 100%;
+  height: 8px;
+}
+
+.resultado-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}

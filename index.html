@@ -1,13 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>arena-de-batalha</title>
+    <title>Arena de Batalha</title>
   </head>
   <body>
+    <video
+      id="video-bg"
+      autoplay
+      muted
+      loop
+      playsinline
+      poster="/favicon.svg"
+    >
+      <source src="/backgrounds/arena-bg.mp4" type="video/mp4" />
+      Seu navegador não suporta vídeo.
+    </video>
+
     <div id="app"></div>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

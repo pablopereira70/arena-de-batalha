@@ -4,7 +4,7 @@
 
 - Disciplina: Programação Orientada a Objetos (IFPI, ADS)
 - Professor: Ely
-- Equipe: 3-4 pessoas
+- Equipe: 3 pessoas (Pablo, Pedro Eugênio e Bruno)
 - Prazo: 2 semanas
 
 ## Descrição
@@ -13,14 +13,14 @@ Jogo de batalha com interface web em TypeScript + HTML + CSS. Desenvolvido com V
 
 ## Documentação
 
-- [`docs/checklist.md`](docs/checklist.md) — backlog incremental com tags, critérios de aceite e status
+- [`docs/backlog.md`](docs/backlog.md) — backlog incremental com tags, critérios de aceite e status
 - [`docs/COMMIT_CONVENTION.md`](docs/COMMIT_CONVENTION.md) — padrão de mensagens de commit
 - [`docs/BRANCH_CONVENTION.md`](docs/BRANCH_CONVENTION.md) — padrão de branches e fluxo de trabalho
 - [`docs/diagrama-de-classes.md`](docs/diagrama-de-classes.md) — diagrama de classes do domínio
 
 ## Funcionalidades
 
-Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/checklist.md`](docs/checklist.md)):
+Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/backlog.md`](docs/backlog.md)):
 
 - Criação de personagens com validação de nome e atributos
 - `Personagem` como classe abstrata, com as subclasses `Guerreiro` e `Mago`
@@ -31,15 +31,59 @@ Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/check
 
 ## Diferenciais Criativos
 
-A preencher pela equipe (decisão coletiva).
+- **Web Pokémon:** Batalha turn-based inspirada no clássico jogo Pokémon de navegador, implementada com HTML/CSS/TypeScript puro
+
+- **Interface visual:** Vídeo de fundo, sprites de personagens e feedback em tempo real com logs de batalha
 
 ## Contribuições
+**Pablo(geral)**
+- Organização e estruturação do projeto (pastas, arquivos, separação domínio/UI)
+- Documentação do fluxo de trabalho e convenções de `commit`/`branch`
+- Criação e divisão das tarefas no `backlog`
 
-A preencher individualmente por integrante.
+**Pablo(interface)**
+- Implementação da tela inicial com botão "Jogar"
+- Implementação da tela de setup (nome e classe dos jogadores) com navegação entre os Jogadores
+- Implementação dos estilos CSS completos (layout, formulários, botões)
+
+**Eduardo(mecânica)**
+- Implementação dos métodos de ataque, recebimento de dano e verificação de vida da classe `Personagem`
+- Implementação da mecânica de gerenciamento, recuperação, perda de vida e vida máxima da classe `Personagem` 
+- Implementação da mecânica de defesa e bônus defesa da classe `Guerreiro`
+- Implementação do controle de turnos, ataques, vencedor e encerramento da batalha da classe `Batalha`
+- Implementação da criação e contagem de personagens da classe `Jogo`
+
+**Eduardo(qualidade)**
+- Criação de testes para verificar a inicialização e as propriedades da classe `Personagem`.
+- Criação de testes para verificar o recebimento de dano, recuperação de vida e comportamento de ataque dos personagens.
+- Criação de testes para verificar o cálculo de dano e o bônus de defesa da classe `Guerreiro`.
+- Criação de testes para verificar a execução dos turnos, identificação do vencedor e encerramento da classe `Batalha`.
+- Criação de testes para verificar o lançamento de exceções em situações inválidas.
+- Implementação de validações no construtor da classe `Personagem`.
+- Implementação de validações no construtor da classe `Batalha`.
+
+
+**Pedro(arquitetura)**
+- Implementação da classe abstrata `Personagem` com atributos privados, getters, `estaVivo()` e `receberDano()` 
+- Implementação da subclasse `Guerreiro` com bônus de defesa e dano com variação aleatória injetada 
+- Implementação do `Mago` (mana, bônus de ataque) e integração das classes à fachada `Jogo`, que cria os personagens e inicia a batalha por modo (I2.1, I2.5 — commit `c1e0d18`)
+- Implementação completa do `Vampiro` 
+- Manutenção do diagrama de classes do domínio a cada incremento 
+
+**Pedro(geral)**
+- Criação dos testes de `Personagem`, `Guerreiro`, `Mago`, `Jogo` e `Batalha`, com aleatoriedade injetada para resultados determinísticos 
+- Organização inicial das tarefas no checklist do projeto
 
 ## Utilização de IA
 
-A preencher individualmente por integrante.
+| Integrante | Prompt utilizado | Resultado e validação |
+|---|---|---|
+| Pedro | Sugira cenários de teste para o Vampiro (dreno de vida, teto de cura, defesa absorvendo todo o dano, Vampiro morto) e para o método de cura da base, com aleatoriedade injetada. | Casos implementados em `tests/vampiro.test.ts` e `tests/personagem-mecanica-vida.test.ts`; valores esperados conferidos manualmente (dano líquido após a defesa) e suíte executada com `npm run test` até ficar verde. |
+| Pedro | Analise o repositório e identifique erros de encapsulamento e de importação no método de recuperação de vida. | Identificados import circular (`ReferenceError` de TDZ)  erros reproduzidos com `npm run test` e `npx tsc --noEmit` e corrigidos com `recuperarVida` protected na base + override público no Vampiro, revalidados com testes e build verdes. |
+| Pablo | “Como estruturar a separação entre domínio e UI em TypeScript?” | A IA sugeriu as pastas `dominio/` e `ui/`; validamos rodando os testes e ajustando os imports. |
+| Pablo | “Sugira um layout de arena com sprites e log de batalha” | Adaptamos o HTML/CSS gerado e testamos no navegador. |
+| Eduardo | "Analise `Personagem`, `Batalha` e `Jogo` e identifique possíveis erros, validações faltantes e melhorias." | Validações de nome e atributos e de participantes adicionadas; fluxo de turnos e encerramento ajustados e cobertos pelos testes de `personagem`, `batalha` e `jogo`. |
+| Eduardo | "Como estruturar testes com `node:test` para inicialização, dano e exceções de domínio em TypeScript?" | Testes criados em `tests/personagem.test.ts`, `tests/personagem-validacoes-construtor.test.ts`, `tests/batalha-validacoes-construtor.test.ts` e `tests/personagem-mecanica-vida.test.ts`; `npm run test` verde. |
 
 ## Execução
 
