@@ -87,7 +87,6 @@ Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/backl
 - Analisar códigos, identificar possíveis erros e avaliar melhorias
 - Compreender a criação de testes e o tratamento de exceções.
 
-
 **Pedro**
 - Assistência na criação de cenários de teste para as classes  e para os métodos de cada classe 
 - Planejamento da implementação do das classesem incrementos menores, com validação por testes automatizados
@@ -98,6 +97,8 @@ Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/backl
 |---|---|---|
 | Pedro | Sugira cenários de teste para o Vampiro (dreno de vida, teto de cura, defesa absorvendo todo o dano, Vampiro morto) e para o método de cura da base, com aleatoriedade injetada. | Casos implementados em `tests/vampiro.test.ts` e `tests/personagem-mecanica-vida.test.ts`; valores esperados conferidos manualmente (dano líquido após a defesa) e suíte executada com `npm run test` até ficar verde. |
 | Pedro | Analise o repositório e identifique erros de encapsulamento e de importação no método de recuperação de vida. | Identificados import circular (`ReferenceError` de TDZ)  erros reproduzidos com `npm run test` e `npx tsc --noEmit` e corrigidos com `recuperarVida` protected na base + override público no Vampiro, revalidados com testes e build verdes. |
+| Pablo | “Como estruturar a separação entre domínio e UI em TypeScript?” | A IA sugeriu as pastas `dominio/` e `ui/`; validamos rodando os testes e ajustando os imports. |
+| Pablo | “Sugira um layout de arena com sprites e log de batalha” | Adaptamos o HTML/CSS gerado e testamos no navegador. |
 
 ## Execução
 
