@@ -103,4 +103,6 @@ Testes são scripts TypeScript executados pelo Node.js.
 
 ## Publicação
 
-A preencher (GitHub Pages ou similar).
+Aplicação: acesse clicando [aqui](https://pablopereira70.github.io/arena-de-batalha/)
+
+Deploy automático via GitHub Actions a cada push na `main` (`.github/workflows/deploy.yml`)
