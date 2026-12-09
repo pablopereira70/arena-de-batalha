@@ -87,12 +87,16 @@ Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/backl
 - Analisar códigos, identificar possíveis erros e avaliar melhorias
 - Compreender a criação de testes e o tratamento de exceções.
 
-
 **Pedro**
 - Assistência na criação de cenários de teste para as classes  e para os métodos de cada classe 
 - Planejamento da implementação do das classesem incrementos menores, com validação por testes automatizados
 - Análise do repositório para identificação de erros de encapsulamento e de importação circular
 - Revisão das correções de visibilidade de métodos de  com conferência em testes e build
+
+| Integrante | Prompt utilizado | Resultado e validação |
+| :--- | :--- | :--- |
+| Pablo | “Como estruturar a separação entre domínio e UI em TypeScript?” | A IA sugeriu as pastas `dominio/` e `ui/`; validamos rodando os testes e ajustando os imports. |
+| Pablo | “Sugira um layout de arena com sprites e log de batalha” | Adaptamos o HTML/CSS gerado e testamos no navegador. |
 
 ## Execução
 
