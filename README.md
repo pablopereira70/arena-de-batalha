@@ -4,7 +4,7 @@
 
 - Disciplina: Programação Orientada a Objetos (IFPI, ADS)
 - Professor: Ely
-- Equipe: 3-4 pessoas
+- Equipe: 3 pessoas (Pablo, Pedro Eugênio e Bruno)
 - Prazo: 2 semanas
 
 ## Descrição
@@ -76,29 +76,14 @@ Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/backl
 
 ## Utilização de IA
 
-**Pablo**
-- Assistência na Criação e decisão da organização do repositório através de exemplos de estruturas similares
-- Planejamento de implementações, instigando a IA a identificar etapas menores e incrementos viáveis
-- Estudar DOM, HTML e CSS para implementação da arena
-- Implementação da arena (sprites, barras de vida, logs de batalha) e estilização visual
-
-**Eduardo**
-- Esclarecer dúvidas sobre TypeScript e Programação Orientada a Objetos
-- Analisar códigos, identificar possíveis erros e avaliar melhorias
-- Compreender a criação de testes e o tratamento de exceções.
-
-**Pedro**
-- Assistência na criação de cenários de teste para as classes  e para os métodos de cada classe 
-- Planejamento da implementação do das classesem incrementos menores, com validação por testes automatizados
-- Análise do repositório para identificação de erros de encapsulamento e de importação circular
-- Revisão das correções de visibilidade de métodos de  com conferência em testes e build
-
 | Integrante | Prompt utilizado | Resultado e validação |
 |---|---|---|
 | Pedro | Sugira cenários de teste para o Vampiro (dreno de vida, teto de cura, defesa absorvendo todo o dano, Vampiro morto) e para o método de cura da base, com aleatoriedade injetada. | Casos implementados em `tests/vampiro.test.ts` e `tests/personagem-mecanica-vida.test.ts`; valores esperados conferidos manualmente (dano líquido após a defesa) e suíte executada com `npm run test` até ficar verde. |
 | Pedro | Analise o repositório e identifique erros de encapsulamento e de importação no método de recuperação de vida. | Identificados import circular (`ReferenceError` de TDZ)  erros reproduzidos com `npm run test` e `npx tsc --noEmit` e corrigidos com `recuperarVida` protected na base + override público no Vampiro, revalidados com testes e build verdes. |
 | Pablo | “Como estruturar a separação entre domínio e UI em TypeScript?” | A IA sugeriu as pastas `dominio/` e `ui/`; validamos rodando os testes e ajustando os imports. |
 | Pablo | “Sugira um layout de arena com sprites e log de batalha” | Adaptamos o HTML/CSS gerado e testamos no navegador. |
+| Eduardo | "Analise `Personagem`, `Batalha` e `Jogo` e identifique possíveis erros, validações faltantes e melhorias." | Validações de nome e atributos e de participantes adicionadas; fluxo de turnos e encerramento ajustados e cobertos pelos testes de `personagem`, `batalha` e `jogo`. |
+| Eduardo | "Como estruturar testes com `node:test` para inicialização, dano e exceções de domínio em TypeScript?" | Testes criados em `tests/personagem.test.ts`, `tests/personagem-validacoes-construtor.test.ts`, `tests/batalha-validacoes-construtor.test.ts` e `tests/personagem-mecanica-vida.test.ts`; `npm run test` verde. |
 
 ## Execução
 
