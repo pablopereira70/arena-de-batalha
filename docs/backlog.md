@@ -45,7 +45,7 @@ Backlog incremental do projeto. Cada linha é uma funcionalidade verificável, c
 | --- | --- | --- | --- | --- |
 | I0.1 | Normalizar fontes para UTF-8 | `QUAL` | Arquivos sem BOM UTF-16; `git diff` legível; build sem erro | `[x]` |
 | I0.2 | Criar `docs/backlog.md` com este modelo e status | `QUAL` | Documento versionado, com tags e critérios | `[x]` |
-| I0.3 | Preencher README (funcionalidades, execução, publicação) | `QUAL` | Seções do enunciado preenchidas a partir do backlog | `[~]` |
+| I0.3 | Preencher README (funcionalidades, execução, publicação) | `QUAL` | Seções do enunciado preenchidas a partir do backlog | `[x]` |
 | I0.4 | Consolidar estrutura de pastas do domínio | `ARQ` | `personagens/`, `batalhas/` e `excecoes.ts` organizados | `[x]` |
 
 > `I0.3`: funcionalidades e links preenchidos. Diferenciais, Contribuições, Utilização de IA e Publicação dependem de cada integrante.
@@ -77,14 +77,14 @@ Backlog incremental do projeto. Cada linha é uma funcionalidade verificável, c
 | I2.4 | `atacar()` como template method | `ARQ` | Base chama `calcularDano()` abstrato; subclasses não duplicam `atacar()` | `[x]` |
 | I2.5 | `Jogo.criarPersonagem(tipo, nome)` | `ARQ` | Fachada mapeia tipo → classe; tipo inválido → `AcaoInvalidaError` | `[x]` |
 | I2.6 | Botão "Recuperar Mana" do Mago | `UI` | Visível só para Mago; mana atual exibida; desabilitado com mana cheia, no automático ou com batalha encerrada | `[x]` |
-| I2.7 | `classes.test.ts` percorrendo `Personagem[]` | `QUAL` | Mesmo laço prova o polimorfismo das classes pela tipo base | `[ ]` |
+| I2.7 | `classes.test.ts` percorrendo `Personagem[]` | `QUAL` | Mesmo laço prova o polimorfismo das classes pela tipo base | `[x]` |
 | I2.8 | Identidade visual da arena | `UI` | Paleta, tipografia e layout responsivo definidos | `[x]` |
 | I2.9 | Usabilidade: foco, teclado e mensagens | `UI` | Ações acessíveis por teclado; foco não se perde após atacar | `[ ]` |
 | I2.10 | Integração final do fluxo | `QUAL` | Setup → batalha → resultado sem erro no console; build e testes verdes | `[x]` |
-| I2.11 | Batalha em equipe 2x2 | `MEC` | Times A/B; turnos 1→4 pulando mortos; alvo aleatório entre inimigos vivos; vencedor do time | `[~]` |
+| I2.11 | Batalha em equipe 2x2 | `MEC` | Times A/B; turnos 1→4 pulando mortos; alvo aleatório entre inimigos vivos; vencedor do time | `[x]` |
 | I2.12 | Modo sobrevivência progressivo | `MEC` | Oponente mais forte e de classe variada após cada vitória; jogador perde ao morrer; contador de vitórias | `[x]` |
 | I2.13 | Seleção de modos na interface | `UI` | Botões Duelo/Equipe/Sobrevivência criam o `Jogo` correto | `[x]` |
-| I2.14 | Testes da Batalha em equipe | `QUAL` | Turnos 1→4, alvo, morte e vencedor determinísticos | `[ ]` |
+| I2.14 | Testes da Batalha em equipe | `QUAL` | Turnos 1→4, alvo, morte e vencedor determinísticos | `[x]` |
 | I2.15 | Testes do modo sobrevivência | `QUAL` | Classes variadas, troca de oponente, crescimento, vitórias e derrota determinísticos | `[x]` |
 | I2.16 | `Arqueiro extends Personagem` | `ARQ` | Subclasse com atributos próprios, opção no setup e testes | `[x]` |
 | I2.17 | Regra do Arqueiro: dano crítico passivo | `MEC` | Chance e dano do crítico definidos; RNG injetado; log na arena | `[x]` |
