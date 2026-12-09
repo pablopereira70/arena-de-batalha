@@ -62,6 +62,18 @@ Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/backl
 - Implementação de validações no construtor da classe `Personagem`.
 - Implementação de validações no construtor da classe `Batalha`.
 
+
+**Pedro(arquitetura)**
+- Implementação da classe abstrata `Personagem` com atributos privados, getters, `estaVivo()` e `receberDano()` 
+- Implementação da subclasse `Guerreiro` com bônus de defesa e dano com variação aleatória injetada 
+- Implementação do `Mago` (mana, bônus de ataque) e integração das classes à fachada `Jogo`, que cria os personagens e inicia a batalha por modo (I2.1, I2.5 — commit `c1e0d18`)
+- Implementação completa do `Vampiro` 
+- Manutenção do diagrama de classes do domínio a cada incremento 
+
+**Pedro(geral)**
+- Criação dos testes de `Personagem`, `Guerreiro`, `Mago`, `Jogo` e `Batalha`, com aleatoriedade injetada para resultados determinísticos 
+- Organização inicial das tarefas no checklist do projeto
+
 ## Utilização de IA
 
 **Pablo**
@@ -74,6 +86,13 @@ Escopo comprometido para o prazo de 2 semanas (detalhes e status em [`docs/backl
 - Esclarecer dúvidas sobre TypeScript e Programação Orientada a Objetos
 - Analisar códigos, identificar possíveis erros e avaliar melhorias
 - Compreender a criação de testes e o tratamento de exceções.
+
+
+**Pedro**
+- Assistência na criação de cenários de teste para as classes  e para os métodos de cada classe 
+- Planejamento da implementação do das classesem incrementos menores, com validação por testes automatizados
+- Análise do repositório para identificação de erros de encapsulamento e de importação circular
+- Revisão das correções de visibilidade de métodos de  com conferência em testes e build
 
 ## Execução
 
